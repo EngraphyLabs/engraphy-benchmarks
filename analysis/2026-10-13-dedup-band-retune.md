@@ -6,7 +6,8 @@ Sources:
 
 - Committed: `results/locomo/locomo-settle-a/` and `results/locomo/locomo-settle-b/`
   (`ingest.jsonl`, `manifest.json`). Engine SHAs `b9a3afc` (run A) and `a1b7e73` (run B),
-  branch `bench/settle-20260930`.
+  branch `bench/settle-20260930`. `REDACTIONS.md` for run B names `aa7daa2`; `dedup.py`,
+  `jaccard.py` and `bench/core/ingest.py` are identical at `aa7daa2` and `a1b7e73`.
 - Pair level: the settle runs' own Postgres store, still live in the local container
   `engraphy-settle-pg` (database `engraphy_bench`). It was read only, through
   `dedup_log` and `nodes`, and the query is in the appendix. The store reconciles exactly
@@ -182,22 +183,27 @@ confirm-band writes:
 | t_low | confirm rate of all drafts | A `llm` | A `llm_wide` | B `llm_wide` | share of today's confirm writes that insert directly | pairs with claim overlap >= 0.5 that move | >= 0.3 that move |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 0.80 (today) | 70.6% | 62.2% | 73.0% | 73.3% | 0% | 0 / 27 | 0 / 223 |
-| 0.84 | 44.5% | 34.2% | 46.3% | 46.7% | 37.0% | 0 / 27 | 16 / 223 |
-| 0.85 | 37.0% | 27.6% | 38.4% | 39.3% | 47.6% | 0 / 27 | 24 / 223 |
-| **0.86** | **29.3%** | **21.9%** | **30.2%** | **31.3%** | **58.5%** | **0 / 27** | **42 / 223** |
-| 0.87 | 23.4% | 16.8% | 24.7% | 24.6% | 66.9% | 0 / 27 | 60 / 223 |
-| 0.88 | 18.2% | 13.9% | 18.7% | 19.2% | 74.3% | 1 / 27 | 79 / 223 |
-| 0.89 | 12.9% | 10.3% | 13.6% | 13.3% | 81.7% | 2 / 27 | 96 / 223 |
-| 0.90 | 9.3% | 7.5% | 10.1% | 9.3% | 86.8% | 5 / 27 | 126 / 223 |
+| 0.84 | 44.5% | 35.6% | 47.1% | 47.4% | 37.0% | 0 / 27 | 16 / 223 |
+| 0.85 | 37.0% | 28.9% | 39.1% | 40.0% | 47.6% | 0 / 27 | 24 / 223 |
+| **0.86** | **29.3%** | **23.3%** | **30.7%** | **31.7%** | **58.5%** | **0 / 27** | **42 / 223** |
+| 0.87 | 23.4% | 18.0% | 25.1% | 24.9% | 66.9% | 0 / 27 | 60 / 223 |
+| 0.88 | 18.2% | 14.8% | 18.8% | 19.5% | 74.3% | 1 / 27 | 79 / 223 |
+| 0.89 | 12.9% | 11.0% | 13.6% | 13.4% | 81.7% | 2 / 27 | 96 / 223 |
+| 0.90 | 9.3% | 7.9% | 10.1% | 9.4% | 86.8% | 5 / 27 | 126 / 223 |
 
-The per-arm columns at t_low above 0.80 are lower bounds by up to 0.3 points per arm,
-because the 65 unjoined pending rows cannot be attributed to an arm.
+Every pending row is attributed to its arm through the candidate node's scope, which is
+per conversation and per extractor. The 0.80 row reproduces the committed per-arm rates
+exactly. The overlap columns cover the 3,202 joined pairs.
 
 Why 0.86:
 
-- It is the highest value at which no high-overlap pair moves.
-- It removes 58.5% of confirm traffic, which is every bin where the duplicate proxies are
-  flat at their floor.
+- No pair with claim overlap of 0.5 or more moves at 0.86. That holds up to 0.87; the
+  first such pair moves at 0.88.
+- 0.86 is one step below the highest clean value, 0.87, by choice. It moves 42 loosely
+  overlapping pairs (overlap of 0.3 or more) where 0.87 moves 60, and on the code-default
+  route it flips two fixtures where 0.87 flips four.
+- It removes 58.5% of confirm traffic, all of it from the range where shared source, same
+  session and claim overlap are at their lowest rates in the band.
 - 0.88 to 0.89 is the likely end state, cutting confirm traffic by about three quarters.
   Take that step only after the [0.86, 0.89) stratum of the judged sample shows that the
   42 to 96 loosely overlapping pairs it moves are distinct facts.
