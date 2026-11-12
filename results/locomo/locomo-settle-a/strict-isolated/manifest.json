@@ -1,0 +1,143 @@
+{
+  "instrument": "bench.strict_regrade",
+  "source_run": "locomo-settle-a",
+  "source_engine_git_sha": "b9a3afc10c42880614ff046b840dee221bd708a9",
+  "engine_git_sha": "f56c7c296f15e0f3339f5b238bbc151f61b4ebbe",
+  "arm": "llm_wide-conversational/search_only/always_distinct/k25",
+  "dataset": {
+    "path": "locomo10.json",
+    "digest": "sha256:79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "questions_in_file": 1986
+  },
+  "questions": 1151,
+  "judge": {
+    "convention": "strict",
+    "model": "claude-sonnet-5",
+    "passes": "best-of-3, as the run graded"
+  },
+  "cli_settings_isolated": true,
+  "answers": "the run's own reader answers, unchanged; no reader is called",
+  "aggregate": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "overall": {
+        "n": 1151,
+        "correct": 865,
+        "accuracy": 0.7515,
+        "wilson_95": [
+          0.7257,
+          0.7756
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 20584,
+        "payload_bytes_p95": 22687,
+        "payload_bytes_mean": 20565,
+        "accuracy_per_1k_bytes": 0.0365,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 36.443
+      },
+      "overall_excl_adversarial": {
+        "n": 1151,
+        "correct": 865,
+        "accuracy": 0.7515,
+        "wilson_95": [
+          0.7257,
+          0.7756
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 20584,
+        "payload_bytes_p95": 22687,
+        "payload_bytes_mean": 20565,
+        "accuracy_per_1k_bytes": 0.0365,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 36.443
+      },
+      "categories": {
+        "multi-hop": {
+          "n": 202,
+          "correct": 114,
+          "accuracy": 0.5644,
+          "wilson_95": [
+            0.4954,
+            0.6309
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 20230,
+          "payload_bytes_p95": 22514,
+          "payload_bytes_mean": 20350,
+          "accuracy_per_1k_bytes": 0.0277,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 37.854
+        },
+        "open-domain-knowledge": {
+          "n": 70,
+          "correct": 37,
+          "accuracy": 0.5286,
+          "wilson_95": [
+            0.4132,
+            0.641
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 19904,
+          "payload_bytes_p95": 22639,
+          "payload_bytes_mean": 20060,
+          "accuracy_per_1k_bytes": 0.0263,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 36.308
+        },
+        "single-hop": {
+          "n": 654,
+          "correct": 547,
+          "accuracy": 0.8364,
+          "wilson_95": [
+            0.8061,
+            0.8628
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 20668,
+          "payload_bytes_p95": 22816,
+          "payload_bytes_mean": 20622,
+          "accuracy_per_1k_bytes": 0.0406,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 34.988
+        },
+        "temporal-reasoning": {
+          "n": 225,
+          "correct": 167,
+          "accuracy": 0.7422,
+          "wilson_95": [
+            0.6813,
+            0.795
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 20888,
+          "payload_bytes_p95": 22534,
+          "payload_bytes_mean": 20749,
+          "accuracy_per_1k_bytes": 0.0358,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 39.069
+        }
+      }
+    }
+  },
+  "quota_stop": false,
+  "rows_answered_but_ungraded": 0,
+  "finished_at": "2026-11-12T15:12:42.647283+00:00"
+}
