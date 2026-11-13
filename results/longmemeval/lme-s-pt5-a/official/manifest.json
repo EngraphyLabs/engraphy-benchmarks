@@ -1,0 +1,254 @@
+{
+  "instrument": "bench.longmemeval_pass",
+  "source_run": "lme-s-pt5-a",
+  "source_engine_git_sha": "1cb8fd5d318052c83b88cfb65704de75b863e643",
+  "engine_git_sha": "1cb8fd5d318052c83b88cfb65704de75b863e643",
+  "git_tree_dirty": false,
+  "cli_settings_isolated": true,
+  "arm": "llm_wide-conversational/search_only/always_distinct/k25/official",
+  "dataset": {
+    "path": "longmemeval/longmemeval_s_cleaned.json",
+    "digest": "sha256:d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "questions_in_file": 500
+  },
+  "haystacks": [
+    "c8c3f81d",
+    "75499fd8",
+    "60d45044",
+    "faba32e5",
+    "bc8a6e93_abs",
+    "eeda8a6d",
+    "10d9b85a",
+    "2b8f3739",
+    "06878be2",
+    "195a1a1b",
+    "6b7dfb22",
+    "75f70248",
+    "a89d7624",
+    "5025383b",
+    "37f165cf",
+    "gpt4_4ef30696",
+    "gpt4_af6db32f",
+    "0bb5a684",
+    "e4e14d04",
+    "gpt4_78cf46a3",
+    "5a4f22c0",
+    "618f13b2",
+    "18bc8abd",
+    "50635ada",
+    "06db6396",
+    "8752c811",
+    "1b9b7252",
+    "1568498a",
+    "41275add",
+    "4388e9dd"
+  ],
+  "retrieval_configs": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "strategy": "search_only",
+      "limit": 25,
+      "detail": "full"
+    }
+  },
+  "role_models": {
+    "reader": {
+      "source": "the run's own reader answers"
+    },
+    "judge": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5"
+    }
+  },
+  "conventions": {
+    "label": "graded under LongMemEval's official judge prompts",
+    "source": {
+      "repository": "https://github.com/xiaowu0162/LongMemEval",
+      "commit": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+      "files": [
+        "src/evaluation/evaluate_qa.py",
+        "src/generation/run_generation.py"
+      ],
+      "license": "MIT"
+    },
+    "vendored": {
+      "evaluate_qa.upstream.py": "sha256:ecce9c4c79dc89d99534ac17b383a5cbb5b9f0c69ee98adaf0684742e3d95251",
+      "run_generation.upstream.py": "sha256:4f1eb3c69d7ad40f04065b9c0bc86f6582441018fc6ff751d162d66c95baf672"
+    },
+    "reader": "engraphy",
+    "answer_template_sha256": null,
+    "reproduced": [
+      "judge prompts: upstream get_anscheck_prompt, compiled from the pinned file and called as is, one prompt per question type, abstention prompt for _abs",
+      "judge prompt is the whole user turn, no system prompt",
+      "correct iff 'yes' appears in the lower-cased reply, as evaluate_qa.py reads it",
+      "one judge pass; every question counts, abstention included"
+    ],
+    "differences": [
+      "judge is the run's Claude judge model through the Claude Code CLI, not gpt-4o-2024-08-06 at temperature 0 with a 10-token limit; raw replies stored",
+      "memories are Engraphy's, retrieved by Engraphy's search at the run's width",
+      "answers are Engraphy's shipped reader, unchanged, as vendors report with their own answerer"
+    ]
+  },
+  "questions": 30,
+  "questions_without_saved_envelope": [],
+  "aggregate": {
+    "llm_wide-conversational/search_only/always_distinct/k25/official": {
+      "overall": {
+        "n": 30,
+        "correct": 17,
+        "accuracy": 0.5667,
+        "wilson_95": [
+          0.392,
+          0.7262
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 26277,
+        "payload_bytes_p95": 35628,
+        "payload_bytes_mean": 27422,
+        "accuracy_per_1k_bytes": 0.0207,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 6.388
+      },
+      "overall_excl_adversarial": {
+        "n": 29,
+        "correct": 16,
+        "accuracy": 0.5517,
+        "wilson_95": [
+          0.3755,
+          0.7159
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 26277,
+        "payload_bytes_p95": 35628,
+        "payload_bytes_mean": 27608,
+        "accuracy_per_1k_bytes": 0.02,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 6.345
+      },
+      "categories": {
+        "knowledge-update": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1.0,
+          "wilson_95": [
+            0.5655,
+            1.0
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 25737,
+          "payload_bytes_p95": 27783,
+          "payload_bytes_mean": 25529,
+          "accuracy_per_1k_bytes": 0.0392,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 6.292
+        },
+        "multi-session": {
+          "n": 5,
+          "correct": 2,
+          "accuracy": 0.4,
+          "wilson_95": [
+            0.1176,
+            0.7693
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 26277,
+          "payload_bytes_p95": 44647,
+          "payload_bytes_mean": 29817,
+          "accuracy_per_1k_bytes": 0.0134,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 6.415
+        },
+        "single-session-assistant": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson_95": [
+            0.0,
+            0.4345
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 28294,
+          "payload_bytes_p95": 34487,
+          "payload_bytes_mean": 29591,
+          "accuracy_per_1k_bytes": 0.0,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 6.388
+        },
+        "single-session-preference": {
+          "n": 5,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson_95": [
+            0.0,
+            0.4345
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 26218,
+          "payload_bytes_p95": 30796,
+          "payload_bytes_mean": 26463,
+          "accuracy_per_1k_bytes": 0.0,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 6.59
+        },
+        "single-session-user": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1.0,
+          "wilson_95": [
+            0.5655,
+            1.0
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 23376,
+          "payload_bytes_p95": 35628,
+          "payload_bytes_mean": 25695,
+          "accuracy_per_1k_bytes": 0.0389,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 6.3
+        },
+        "temporal-reasoning": {
+          "n": 5,
+          "correct": 5,
+          "accuracy": 1.0,
+          "wilson_95": [
+            0.5655,
+            1.0
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 27067,
+          "payload_bytes_p95": 33073,
+          "payload_bytes_mean": 27434,
+          "accuracy_per_1k_bytes": 0.0365,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 5.807
+        }
+      }
+    }
+  },
+  "quota_stop": false,
+  "rows_answered_but_ungraded": 0,
+  "finished_at": "2026-11-13T03:21:57.336618+00:00"
+}
