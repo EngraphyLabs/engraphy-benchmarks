@@ -1,0 +1,26 @@
+{
+ "a": {
+  "abstention": 0.7625,
+  "contradiction_resolution": 0.471875,
+  "event_ordering": 0.317829969194619,
+  "information_extraction": 0.7125,
+  "instruction_following": 0.425,
+  "knowledge_update": 0.58125,
+  "multi_session_reasoning": 0.3973809523809524,
+  "preference_following": 0.78125,
+  "summarization": 0.29559523809523813,
+  "temporal_reasoning": 0.5625
+ },
+ "b": {
+  "abstention": 0.625,
+  "contradiction_resolution": 0.475,
+  "event_ordering": 0.2666914216967151,
+  "information_extraction": 0.6807291666666666,
+  "instruction_following": 0.5125,
+  "knowledge_update": 0.58125,
+  "multi_session_reasoning": 0.465297619047619,
+  "preference_following": 0.79375,
+  "summarization": 0.28788690476190476,
+  "temporal_reasoning": 0.6375
+ }
+}

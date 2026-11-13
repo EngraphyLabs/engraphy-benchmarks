@@ -1,0 +1,715 @@
+{
+  "run_id": "beam100k-a-c16",
+  "benchmark": "beam",
+  "space_config": {},
+  "generated_at": "2026-11-12T15:52:20.175354+00:00",
+  "engine_git_sha": "bef83bad3f2e6b53b4ceb9612ddfbac20b9cd9af",
+  "harness_git_sha": "bef83bad3f2e6b53b4ceb9612ddfbac20b9cd9af",
+  "git_tree_dirty": false,
+  "git_branch": "bench/beam-20261110",
+  "transport": "in-process (engraphy.core), per design/09 §in-process decision",
+  "cli_settings_isolated": true,
+  "anonymous_user_instruction": {
+    "prompt": "anonymous-user.md",
+    "sha256": "sha256:6cf597bd8e6c0781",
+    "applied_to": [
+      "extractor system prompt",
+      "reader system prompt"
+    ],
+    "text": "The conversations in this task come from a benchmark, and their user is an\nanonymous person. Any name, email address or account detail that appears elsewhere\nin your context belongs to the operator running the benchmark, not to this user.\nNever attribute a fact to a named account holder, and do not name the user from\nanything outside the transcript: refer to them as \"the user\". Use a name for the\nuser only when the conversation itself gives one.\n"
+  },
+  "principal": "bench",
+  "packs": {
+    "conversational": {
+      "space_id": "bench-beam100k-a-c16-conversational",
+      "version": 1,
+      "file_hash": "sha256:5292819f0d09c92d2cb5d906916335c5cd34bc3e1d2792d29c55e6909fcef61d",
+      "ambient_scopes_stripped": true,
+      "node_types": [
+        "decision",
+        "event",
+        "fact",
+        "opinion",
+        "person",
+        "preference",
+        "thing"
+      ],
+      "note": "ambient_scopes removed for haystack isolation (symmetric across packs; recorded beside the untouched file hash)"
+    }
+  },
+  "band_thresholds": {
+    "source": "config table, per-space; code defaults where unset",
+    "code_defaults": {
+      "t_high": 0.95,
+      "t_low": 0.8,
+      "resonance.floor": 0.75
+    },
+    "config_rows": {},
+    "effective": {
+      "t_high": 0.95,
+      "t_low": 0.8,
+      "resonance.floor": 0.75
+    }
+  },
+  "band_thresholds_note": "read back from one representative pack space; every pack space is provisioned identically with no override.",
+  "reader": {
+    "governing_skill": "skills/answer-discipline.md",
+    "governing_skill_sha256": "sha256:c3b00290fe684bcbf4a6c768f3596020e9feb21ae7bf6fd87ad05072a526bd4b",
+    "inference_stance": "grounded",
+    "anonymous_user_instruction": true,
+    "output_format": "verify",
+    "output_contract": "## Output format for this evaluation\n\nYou are being evaluated, so you cannot ask the user or issue further tool calls -- answer only from the memory already provided in this message. Answer in one concise sentence, or a bare phrase where the question asks for a name, a date, a number, or a place. No preamble, no restating the question. If the memory neither states the answer nor supports a grounded inference, reply with exactly the single word INSUFFICIENT.\n\nLay out your reply as exactly two lines. The first line begins `CHECK:` and says, in a few words, who or what the question is about, the specific fact it asks for, and the title of the returned memory that states or supports that fact for that subject and occasion, or `none`. The second line begins `ANSWER:` and carries only your answer, in the form above; when you decline, it is exactly INSUFFICIENT. The grader sees only the text after `ANSWER:`.",
+    "reader_input_shape": "rendered_prose_v2",
+    "note": "The reader's governing instruction is the shipped skill file, loaded by path (sha256 verifiable against the committed file), applied under the 'grounded' inference stance the skill defines. A general output-format contract (INSUFFICIENT token + conciseness) is appended so answers are machine-scorable. skills/retrieval.md is not loaded: the reader issues no retrieval calls, so that guidance does not apply. The retrieval envelope is presented to the reader via render_envelope ('rendered_prose_v2': clean rank-ordered prose, scaffolding omitted, content faithful); envelope_bytes/sha256 still measure the canonical json envelope (the retrieval payload), of which the rendered input is a deterministic function.",
+    "effort": "medium",
+    "model": "claude-opus-4-8"
+  },
+  "dataset": {
+    "path": "beam/100K.parquet",
+    "digest": "sha256:c0519be25907005ba873c927c50877471d550873039d96c041554d0075a78ace",
+    "questions_in_file": 400
+  },
+  "haystacks": [
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+  ],
+  "corpus": {
+    "name": "beam[16,17,18,19,20]",
+    "haystacks": 5,
+    "sessions": 25,
+    "turns": 1670,
+    "questions": 100,
+    "questions_per_category": {
+      "abstention": 10,
+      "contradiction_resolution": 10,
+      "event_ordering": 10,
+      "information_extraction": 10,
+      "instruction_following": 10,
+      "knowledge_update": 10,
+      "multi_session_reasoning": 10,
+      "preference_following": 10,
+      "summarization": 10,
+      "temporal_reasoning": 10
+    },
+    "abstain_questions": 10,
+    "notes": {
+      "source": "Mohammadta/BEAM, read from Hugging Face datasets-server pages",
+      "rows_files": {
+        "rows_0.json": "sha256:ccdd7b04cdc287f596d6e522ae6a711080610446c216f11df460887adf059959",
+        "rows_5.json": "sha256:07a0d714dba7236ee955b05f591c7444975daa907aabddd4815f3fc6417cde75",
+        "rows_10.json": "sha256:5f4fac9b70592a01c4a0487770f0df107afcec1250e5063cc36c035c823918f4",
+        "rows_15.json": "sha256:4e8c65a5676e58d02fcda5b49f15b8a3e03a69ab53db52b701952743274934ec"
+      },
+      "session_unit": "one chat batch per session, timestamp = its time_anchor",
+      "turn_text": "content verbatim, upstream's ' ->-> batch,bullet' markers kept",
+      "turns_with_marker": {
+        "user": 2154,
+        "assistant": 44
+      },
+      "question_date": null,
+      "evidence_ids_not_in_conversation": [],
+      "restricted_to_haystacks": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    }
+  },
+  "arms": [
+    {
+      "arm_id": "llm_wide-conversational/search_only/always_distinct/k25",
+      "extractor": "llm_wide",
+      "pack": "conversational",
+      "strategy": "search_only",
+      "confirm_policy": "always_distinct",
+      "categories": "all",
+      "k": 25
+    }
+  ],
+  "retrieval_configs": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "strategy": "search_only",
+      "limit": 25,
+      "detail": "full"
+    }
+  },
+  "extract_prompts": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "prompt": "extract-wide.md",
+      "sha256": "sha256:2f3fa4c9e6c1a457"
+    }
+  },
+  "provider": "claude-cli",
+  "role_models": {
+    "extractor": {
+      "provider": "claude-cli",
+      "model": "claude-opus-4-8"
+    },
+    "reader": {
+      "provider": "claude-cli",
+      "model": "claude-opus-4-8"
+    },
+    "adjudicator": {
+      "provider": "claude-cli",
+      "model": "claude-opus-4-8"
+    },
+    "judge": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5",
+      "same_vendor": true
+    }
+  },
+  "provider_config": {},
+  "judge_provider": "claude",
+  "judge_neutrality": "THIS RUN'S JUDGE IS SAME-VENDOR (Claude), a deliberate deviation from design/09's cross-vendor rule. The rationale for that rule -- 'a harness that grades its own vendor's answers invites the marked-its-own-homework objection' -- still stands as the recommended posture for any eventual PUBLISHED number, and the Gemini judge path is retained for exactly that. It is set aside here for two reasons: (1) the task is binary answer-matching against a supplied gold answer, which is low bias-risk for same-vendor grading -- the judge is not scoring prose quality, only whether two short facts agree; and (2) the Gemini free tier's per-model daily cap (measured at 500/day for flash-lite, 20/day for flash) makes a complete same-day run impossible, and this is an internal baseline, not a publishable figure. The judge still sees only question, gold and candidate -- never the envelope, strategy or extractor -- so it cannot condition on the arm it grades. Judge instability is measured on this run regardless of vendor.",
+  "resolved_models": {
+    "reader": [
+      "claude-opus-4-8"
+    ],
+    "judge": [
+      "claude-sonnet-5"
+    ],
+    "reader_note": "A SET, not a single id, and it legitimately contains a Haiku model alongside the requested Sonnet. The CLI runs a second model for its own internal work, and ClaudeCLIClient._resolved_model reports whichever model emitted the most output tokens in that call -- for a one-line reader answer that is sometimes the internal model rather than the one that answered. So this field bounds which models were involved; it does not prove which produced a given answer. The requested alias is recorded verbatim under role_models. Recorded as a known imprecision rather than resolved by guessing."
+  },
+  "prompt_hashes": {
+    "extract.md": "sha256:b7fdf557f7f60a9c",
+    "extract-wide.md": "sha256:2f3fa4c9e6c1a457",
+    "judge.md": "sha256:947bebcd5375e93e",
+    "adjudicate.md": "sha256:740151c30787a630"
+  },
+  "embedding_model": "nomic-ai/nomic-embed-text-v1.5",
+  "embedding_revision": "e9b6763023c676ca8431644204f50c2b100d9aab",
+  "llm_extractor": {
+    "retain_source_text": true,
+    "note": "When true, the LLM extractor appends the verbatim text of the turns each memory cites (source_turn_ids) to the node body, so a typed node stays word-searchable. A general recall property, not a single-hop trick; the source is the cited turns copied exactly, never re-summarised. design/09 single-hop finding, 2026-07-22."
+  },
+  "retrieval_note": "search_then_traverse seeds with the SAME search(limit, detail) as the search_only baseline and walks every seed, so the two arms differ only in the graph walk -- the multi-hop comparison isolates the graph contribution rather than confounding it with search width.",
+  "token_counter": null,
+  "token_counter_note": "Absent by construction, not by oversight. Counting Claude tokens needs the count_tokens API and therefore an API key; this harness routes Claude through the CLI on a subscription so that no API credit is spent, and the CLI reports usage for its own injected system prompt rather than for the payload. Gemini's tokenizer would be a different vendor's tokenizer measuring a Claude payload -- the same objection that ruled out tiktoken. Payload is reported in bytes of the serialized envelope; byte ratios between arms are tokenizer-independent, absolute token claims are not made.",
+  "seeds": {
+    "question_order": "dataset order (no sampling within a conversation)"
+  },
+  "dataset_licence": "CC BY-SA 4.0 (Mohammadta/BEAM on Hugging Face); attribution: Tavakoli et al., BEAM, 'Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs' (arXiv:2510.27246). Evaluation code: mohammadtavakoli78/BEAM, MIT",
+  "ingest_concurrency": 5,
+  "max_prompt_chars": 20000,
+  "ingest": [
+    {
+      "haystack_id": "16",
+      "drafts": 259,
+      "inserted": 92,
+      "merged": 10,
+      "merged_linked": 14,
+      "needs_confirmation": 140,
+      "confirm_band_rate": 0.5405,
+      "resolved_distinct": 140,
+      "resolved_merge": 0,
+      "resolved_to_insert": 140,
+      "resolved_to_merge": 0,
+      "resolved_to_merge_linked": 0,
+      "nodes_written": 246,
+      "edges_requested": 187,
+      "edges_attached": 170,
+      "supersede_attempted": 11,
+      "supersede_target_unresolved": 0,
+      "attrs_quarantined_nodes": 3,
+      "attrs_quarantined_total": 3,
+      "dropped_attr_samples": 3,
+      "supersede_downgraded": 10,
+      "write_errors": {
+        "CheckViolation": 3
+      },
+      "write_error_samples": [
+        {
+          "error": "CheckViolation",
+          "detail": "attrs.as_of is not allowed (closed spec)",
+          "node_type": "person",
+          "title_len": 59,
+          "body_len": 498,
+          "attr_keys": [
+            "as_of",
+            "location",
+            "occupation"
+          ]
+        },
+        {
+          "error": "CheckViolation",
+          "detail": "attrs.as_of is not allowed (closed spec)",
+          "node_type": "preference",
+          "title_len": 70,
+          "body_len": 438,
+          "attr_keys": [
+            "as_of",
+            "domain",
+            "sentiment",
+            "strength"
+          ]
+        },
+        {
+          "error": "CheckViolation",
+          "detail": "attrs.as_of is not allowed (closed spec)",
+          "node_type": "preference",
+          "title_len": 63,
+          "body_len": 353,
+          "attr_keys": [
+            "as_of",
+            "domain",
+            "strength"
+          ]
+        }
+      ],
+      "ingest_input_tokens": 148,
+      "ingest_output_tokens": 96031,
+      "embed_seconds": 154.3653,
+      "write_seconds": 107.6699,
+      "total_seconds": 1497.6887,
+      "extractor": "llm_wide",
+      "pack": "conversational",
+      "scope_id": "hs-16-llm-wide",
+      "space_id": "bench-beam100k-a-c16-conversational",
+      "done": true,
+      "sessions": 5,
+      "turns": 322,
+      "windows_split": 45,
+      "titles_trimmed": 2308,
+      "windows_refused": 0,
+      "windows_failed": 0
+    },
+    {
+      "haystack_id": "17",
+      "drafts": 285,
+      "inserted": 113,
+      "merged": 21,
+      "merged_linked": 5,
+      "needs_confirmation": 146,
+      "confirm_band_rate": 0.5123,
+      "resolved_distinct": 146,
+      "resolved_merge": 0,
+      "resolved_to_insert": 146,
+      "resolved_to_merge": 0,
+      "resolved_to_merge_linked": 0,
+      "nodes_written": 264,
+      "edges_requested": 200,
+      "edges_attached": 0,
+      "supersede_attempted": 10,
+      "supersede_target_unresolved": 0,
+      "attrs_quarantined_nodes": 28,
+      "attrs_quarantined_total": 30,
+      "dropped_attr_samples": 10,
+      "supersede_downgraded": 9,
+      "write_errors": {
+        "link:CheckViolation": 1
+      },
+      "write_error_samples": [],
+      "ingest_input_tokens": 164,
+      "ingest_output_tokens": 105827,
+      "embed_seconds": 180.06,
+      "write_seconds": 177.3155,
+      "total_seconds": 1695.2737,
+      "extractor": "llm_wide",
+      "pack": "conversational",
+      "scope_id": "hs-17-llm-wide",
+      "space_id": "bench-beam100k-a-c16-conversational",
+      "done": true,
+      "sessions": 5,
+      "turns": 286,
+      "windows_split": 41,
+      "titles_trimmed": 2123,
+      "windows_refused": 0,
+      "windows_failed": 0
+    },
+    {
+      "haystack_id": "18",
+      "drafts": 329,
+      "inserted": 136,
+      "merged": 17,
+      "merged_linked": 6,
+      "needs_confirmation": 170,
+      "confirm_band_rate": 0.5167,
+      "resolved_distinct": 170,
+      "resolved_merge": 0,
+      "resolved_to_insert": 170,
+      "resolved_to_merge": 0,
+      "resolved_to_merge_linked": 0,
+      "nodes_written": 312,
+      "edges_requested": 232,
+      "edges_attached": 214,
+      "supersede_attempted": 4,
+      "supersede_target_unresolved": 0,
+      "attrs_quarantined_nodes": 54,
+      "attrs_quarantined_total": 55,
+      "dropped_attr_samples": 10,
+      "supersede_downgraded": 4,
+      "write_errors": {},
+      "write_error_samples": [],
+      "ingest_input_tokens": 192,
+      "ingest_output_tokens": 113973,
+      "embed_seconds": 229.8809,
+      "write_seconds": 113.5754,
+      "total_seconds": 1866.76,
+      "extractor": "llm_wide",
+      "pack": "conversational",
+      "scope_id": "hs-18-llm-wide",
+      "space_id": "bench-beam100k-a-c16-conversational",
+      "done": true,
+      "sessions": 5,
+      "turns": 362,
+      "windows_split": 59,
+      "titles_trimmed": 3429,
+      "windows_refused": 0,
+      "windows_failed": 0
+    },
+    {
+      "haystack_id": "20",
+      "drafts": 362,
+      "inserted": 85,
+      "merged": 12,
+      "merged_linked": 28,
+      "needs_confirmation": 237,
+      "confirm_band_rate": 0.6547,
+      "resolved_distinct": 237,
+      "resolved_merge": 0,
+      "resolved_to_insert": 237,
+      "resolved_to_merge": 0,
+      "resolved_to_merge_linked": 0,
+      "nodes_written": 350,
+      "edges_requested": 300,
+      "edges_attached": 0,
+      "supersede_attempted": 2,
+      "supersede_target_unresolved": 0,
+      "attrs_quarantined_nodes": 6,
+      "attrs_quarantined_total": 6,
+      "dropped_attr_samples": 6,
+      "supersede_downgraded": 2,
+      "write_errors": {
+        "link:CheckViolation": 1
+      },
+      "write_error_samples": [],
+      "ingest_input_tokens": 224,
+      "ingest_output_tokens": 148778,
+      "embed_seconds": 329.8492,
+      "write_seconds": 171.3573,
+      "total_seconds": 2381.8814,
+      "extractor": "llm_wide",
+      "pack": "conversational",
+      "scope_id": "hs-20-llm-wide",
+      "space_id": "bench-beam100k-a-c16-conversational",
+      "done": true,
+      "sessions": 5,
+      "turns": 372,
+      "windows_split": 64,
+      "titles_trimmed": 4206,
+      "windows_refused": 0,
+      "windows_failed": 0
+    },
+    {
+      "haystack_id": "19",
+      "drafts": 355,
+      "inserted": 64,
+      "merged": 28,
+      "merged_linked": 17,
+      "needs_confirmation": 246,
+      "confirm_band_rate": 0.693,
+      "resolved_distinct": 246,
+      "resolved_merge": 0,
+      "resolved_to_insert": 246,
+      "resolved_to_merge": 0,
+      "resolved_to_merge_linked": 0,
+      "nodes_written": 327,
+      "edges_requested": 301,
+      "edges_attached": 0,
+      "supersede_attempted": 6,
+      "supersede_target_unresolved": 0,
+      "attrs_quarantined_nodes": 0,
+      "attrs_quarantined_total": 0,
+      "dropped_attr_samples": 0,
+      "supersede_downgraded": 5,
+      "write_errors": {
+        "link:CheckViolation": 1
+      },
+      "write_error_samples": [],
+      "ingest_input_tokens": 184,
+      "ingest_output_tokens": 155767,
+      "embed_seconds": 418.2835,
+      "write_seconds": 180.0003,
+      "total_seconds": 2538.1457,
+      "extractor": "llm_wide",
+      "pack": "conversational",
+      "scope_id": "hs-19-llm-wide",
+      "space_id": "bench-beam100k-a-c16-conversational",
+      "done": true,
+      "sessions": 5,
+      "turns": 328,
+      "windows_split": 54,
+      "titles_trimmed": 4224,
+      "windows_refused": 0,
+      "windows_failed": 0
+    }
+  ],
+  "extrapolation": "Projected from this run's measured rates, not from an estimate. Ingest is per-session and answering is per-question; neither has a term that grows with corpus size, so the projection is linear by construction rather than by simplification.\n\n| stage | measured here | full suite (×10 conversations) |\n|---|---|---|\n| ingest, `llm_wide` extractor | 166 min for 25 sessions (399.2 s/session) | **30.2 h** for 272 sessions |\n| answering (1 arms) | 100 reader calls, 9.9 s each | **1986 calls ≈ 1.8 h** at concurrency 3 |\n| judging | 90 calls (adversarial graded without the judge) | **1540 calls** |\n\n**The judge ran on Claude (Max plan) and hit no rate limit across the entire 90-call grading pass.** So unlike the Gemini route (whose per-model daily cap of 500/day is documented below as the fallback path), the constraint here is not a daily quota — it is plan headroom plus sequential wall-clock. Judging is one Claude CLI spawn per question, ~22.0s each, run sequentially: a full-suite 1540-call pass is **≈ 9.4 h** of grading wall-clock (and parallelises trivially — the calibration pass was cut from ~8 min sequential to ~2 min at 4 workers). Whether that many calls stays inside plan limits is the open question a full run would answer; this subset did, comfortably.\n\n**Fallback, for a published number.** design/09's cross-vendor posture puts the judge on Gemini, whose free tier is the real ceiling: measured at 500 requests/day for `gemini-flash-lite-latest` (and 20/day for `gemini-flash-latest`), a 1540-call full suite is **4 days** of budget. The checkpointing exists for exactly that route — designed to be stopped by quota and resumed.\n\n**Financial cost: nil.** Every role runs on the operator's existing subscriptions: extraction, reading and adjudication on the Claude CLI, and judging on either the Claude Max plan or the Gemini free tier (the cross-vendor default). No run in this configuration spends API credit.\n\nTwo caveats on the projection, both pointing the same way. The measured conversations are the smaller ones (63 of the suite's 272 sessions across 3 of 10 conversations, so ~23% of ingest for 30% of the conversations), so a full run is somewhat worse than ×10 of what is shown. And on the CLI route reader latency is dominated by subprocess spawn, which a deployed agent would not pay: it inflates the wall-clock projection but not the cost.",
+  "quota_stop": false,
+  "judge_calibration": {
+    "instability": null,
+    "note": "not measured on this run — the calibration phase did not run."
+  },
+  "phases_requested": [
+    "answer",
+    "ingest",
+    "judge",
+    "report"
+  ],
+  "phases_completed": [
+    "answer",
+    "ingest",
+    "judge",
+    "report"
+  ],
+  "rows_graded": 100,
+  "rows_answered_but_ungraded": 0,
+  "aggregate": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "overall": {
+        "n": 100,
+        "correct": 40,
+        "accuracy": 0.4,
+        "wilson_95": [
+          0.3094,
+          0.498
+        ],
+        "abstained": 9,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 42783,
+        "payload_bytes_p95": 88902,
+        "payload_bytes_mean": 48965,
+        "accuracy_per_1k_bytes": 0.0082,
+        "e2e_seconds_p50": 8.607,
+        "e2e_seconds_p95": 21.879,
+        "judge_seconds_p50": 17.011
+      },
+      "overall_excl_adversarial": {
+        "n": 90,
+        "correct": 35,
+        "accuracy": 0.3889,
+        "wilson_95": [
+          0.2947,
+          0.4922
+        ],
+        "abstained": 4,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 45272,
+        "payload_bytes_p95": 88902,
+        "payload_bytes_mean": 49827,
+        "accuracy_per_1k_bytes": 0.0078,
+        "e2e_seconds_p50": 8.825,
+        "e2e_seconds_p95": 21.879,
+        "judge_seconds_p50": 18.263
+      },
+      "categories": {
+        "abstention": {
+          "n": 10,
+          "correct": 5,
+          "accuracy": 0.5,
+          "wilson_95": [
+            0.2366,
+            0.7634
+          ],
+          "abstained": 5,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 40424,
+          "payload_bytes_p95": 72023,
+          "payload_bytes_mean": 41205,
+          "accuracy_per_1k_bytes": 0.0121,
+          "e2e_seconds_p50": 8.418,
+          "e2e_seconds_p95": 12.142,
+          "judge_seconds_p50": 0.0
+        },
+        "contradiction_resolution": {
+          "n": 10,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 48272,
+          "payload_bytes_p95": 68237,
+          "payload_bytes_mean": 45717,
+          "accuracy_per_1k_bytes": 0.0,
+          "e2e_seconds_p50": 7.502,
+          "e2e_seconds_p95": 11.815,
+          "judge_seconds_p50": 20.483
+        },
+        "event_ordering": {
+          "n": 10,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "abstained": 1,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 42974,
+          "payload_bytes_p95": 63652,
+          "payload_bytes_mean": 44059,
+          "accuracy_per_1k_bytes": 0.0,
+          "e2e_seconds_p50": 21.607,
+          "e2e_seconds_p95": 43.483,
+          "judge_seconds_p50": 20.754
+        },
+        "information_extraction": {
+          "n": 10,
+          "correct": 8,
+          "accuracy": 0.8,
+          "wilson_95": [
+            0.4902,
+            0.9433
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 48314,
+          "payload_bytes_p95": 88902,
+          "payload_bytes_mean": 51605,
+          "accuracy_per_1k_bytes": 0.0155,
+          "e2e_seconds_p50": 6.981,
+          "e2e_seconds_p95": 10.546,
+          "judge_seconds_p50": 18.576
+        },
+        "instruction_following": {
+          "n": 10,
+          "correct": 2,
+          "accuracy": 0.2,
+          "wilson_95": [
+            0.0567,
+            0.5098
+          ],
+          "abstained": 1,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 47296,
+          "payload_bytes_p95": 100607,
+          "payload_bytes_mean": 51029,
+          "accuracy_per_1k_bytes": 0.0039,
+          "e2e_seconds_p50": 8.171,
+          "e2e_seconds_p95": 16.525,
+          "judge_seconds_p50": 18.614
+        },
+        "knowledge_update": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6,
+          "wilson_95": [
+            0.3127,
+            0.8318
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 42167,
+          "payload_bytes_p95": 86832,
+          "payload_bytes_mean": 41931,
+          "accuracy_per_1k_bytes": 0.0143,
+          "e2e_seconds_p50": 6.788,
+          "e2e_seconds_p95": 9.355,
+          "judge_seconds_p50": 14.571
+        },
+        "multi_session_reasoning": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6,
+          "wilson_95": [
+            0.3127,
+            0.8318
+          ],
+          "abstained": 1,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 40162,
+          "payload_bytes_p95": 84330,
+          "payload_bytes_mean": 45511,
+          "accuracy_per_1k_bytes": 0.0132,
+          "e2e_seconds_p50": 10.469,
+          "e2e_seconds_p95": 22.722,
+          "judge_seconds_p50": 19.375
+        },
+        "preference_following": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6,
+          "wilson_95": [
+            0.3127,
+            0.8318
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 70442,
+          "payload_bytes_p95": 111694,
+          "payload_bytes_mean": 64033,
+          "accuracy_per_1k_bytes": 0.0094,
+          "e2e_seconds_p50": 9.231,
+          "e2e_seconds_p95": 11.532,
+          "judge_seconds_p50": 17.247
+        },
+        "summarization": {
+          "n": 10,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson_95": [
+            0.0,
+            0.2775
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 57896,
+          "payload_bytes_p95": 112462,
+          "payload_bytes_mean": 59692,
+          "accuracy_per_1k_bytes": 0.0,
+          "e2e_seconds_p50": 11.974,
+          "e2e_seconds_p95": 18.64,
+          "judge_seconds_p50": 43.577
+        },
+        "temporal_reasoning": {
+          "n": 10,
+          "correct": 7,
+          "accuracy": 0.7,
+          "wilson_95": [
+            0.3968,
+            0.8922
+          ],
+          "abstained": 1,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 43712,
+          "payload_bytes_p95": 85400,
+          "payload_bytes_mean": 44866,
+          "accuracy_per_1k_bytes": 0.0156,
+          "e2e_seconds_p50": 6.608,
+          "e2e_seconds_p95": 12.719,
+          "judge_seconds_p50": 13.891
+        }
+      }
+    }
+  },
+  "failure_modes": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "correct": 40,
+      "reader-miss": 44,
+      "reader-over-answered": 5,
+      "unattributed": 11
+    }
+  }
+}

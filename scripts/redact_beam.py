@@ -36,6 +36,29 @@ def index_from_harness(harness: pathlib.Path, dataset: pathlib.Path) -> dict[str
     return index
 
 
+def mask(dest: pathlib.Path, index: dict[str, dict]) -> int:
+    """Replace any question or rubric text quoted in a written file with a marker.
+
+    The reader's own answer can coincide verbatim with a rubric item (an
+    event_ordering answer lists the same topics another question's rubric names).
+    The marker keeps the row and its score; the count is printed and recorded.
+    """
+    texts = sorted({q["question"] for q in index.values() if len(q["question"]) >= 24},
+                   key=len, reverse=True)
+    total = 0
+    for f in sorted(p for p in dest.rglob("*") if p.is_file()):
+        text = f.read_text(encoding="utf-8")
+        n = 0
+        for t in texts:
+            if t in text:
+                n += text.count(t)
+                text = text.replace(t, "[dataset text]")
+        if n:
+            f.write_text(text, encoding="utf-8", newline=chr(10))
+            total += n
+    return total
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="redact_beam.py")
     ap.add_argument("run_dir", type=pathlib.Path)
@@ -50,7 +73,9 @@ def main() -> int:
         print("official", redact.redact_offline_pass(args.run_dir / "official",
                                                      args.dest / "official"))
     print(f"operator identity occurrences replaced: {scrub(args.dest)}")
-    hits = redact.check_clean(args.dest, index_from_harness(args.harness, dataset))
+    index = index_from_harness(args.harness, dataset)
+    print(f"dataset text quoted by the system and masked: {mask(args.dest, index)}")
+    hits = redact.check_clean(args.dest, index)
     if hits:
         print(f"dataset text quoted in {sorted(hits)}; do not commit {args.dest}")
         return 1
