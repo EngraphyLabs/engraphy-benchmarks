@@ -20,8 +20,8 @@ Every batch was gated by `ops/usage-watchdog/spend_gate.py` at a 95% weekly ceil
 
 | fix | where | effect, verified |
 |---|---|---|
-| Anonymous-user instruction appended to the extractor and reader system prompts, opt-in `ENGRAPHY_BENCH_ANONYMOUS_USER=1`, recorded in every run manifest with its hash (`bench/prompts/anonymous-user.md`, sha256 `6cf597bd8e6c0781...`) | BEAM harness `6b34d9d`, LongMemEval harness `1cb8fd5` | The CLI carries the signed-in account into every call. Without the instruction, 269 of 342 BEAM memories named the anonymous user after the account. With it: 0 occurrences of the operator's name or email in any store, envelope, answer or judge reply across all BEAM and LongMemEval-S runs below |
-| Decline rendering: a bare `INSUFFICIENT` is graded as one fixed sentence, "I don't have any information about that in our previous conversations.", in every category, never conditioned on the gold label; rows keep `answer_raw` | BEAM harness `bef83ba`, flag `--render-decline` | Correct abstention declines now score (51 of 52 rendered abstention declines scored 1.0 over the two full runs). Rendered declines outside abstention scored 0 under the rubric judge, so the rendering lifts no other category |
+| Anonymous-user instruction appended to the extractor and reader system prompts, opt-in `ENGRAPHY_BENCH_ANONYMOUS_USER=1`, recorded in every run manifest with its hash (`bench/prompts/anonymous-user.md`, sha256 `6cf597bd8e6c0781...`) | BEAM harness `6b34d9d`, LongMemEval harness `1cb8fd5` | The CLI carries the signed-in account into every call. Without the instruction, 269 of 342 BEAM memories named the anonymous user after the account. With it, checked on 2026-11-13: 0 nodes naming the operator in the store spaces of every BEAM and LongMemEval-S run below, and 0 occurrences in their envelopes, answers and judge verdicts. The only matches are dataset content ("Simone Clarke", "North Devon") |
+| Decline rendering: a bare `INSUFFICIENT` is graded as one fixed sentence, "I don't have any information about that in our previous conversations.", in every category, never conditioned on the gold label; rows keep `answer_raw` | BEAM harness `bef83ba`, flag `--render-decline` | Correct abstention declines now score (51 of 52 rendered abstention declines scored 1.0 over the two full runs). Rendered declines outside abstention and event_ordering scored 0 under the rubric judge; event_ordering scores a decline at upstream's tau floor with or without the rendering. The rendering lifts no other category |
 | Judge isolation (`--setting-sources ""`) ported to the LoCoMo checkout, and a judge-only strict re-grade tool | settle harness `416a2a9`, `f56c7c2` (`bench.strict_regrade`) | The manifest records `cli_settings_isolated: true` |
 | Redaction: judge replies dropped (they quote BEAM's rubric), a BEAM redaction script, the operator scrub matches after a JSON escape, dataset text the system's own answer happens to quote is masked | this repository `54153eb`, `3f9be17` | Every committed directory passes `check_clean` with 0 operator occurrences |
 
@@ -54,10 +54,20 @@ down (p = 0.48). The launch figures are not soft. Results:
 | official judge, Engraphy's own reader | 73.3% (264/360) | **68.9%** (248/360), runs 70.0, 67.8, 95% [64, 73] | 9 up, 25 down, p = 0.009 |
 | official judge, official answer template | 82.2% (296/360) | **72.5%** (261/360), runs 70.6, 74.4, 95% [68, 77] | 3 up, 38 down, p < 0.0001 |
 
-By type, Engraphy's own reader: knowledge-update 94.6, single-session-user 91.1,
-multi-session 85.4, temporal-reasoning 81.7, single-session-preference 30.0,
-single-session-assistant 26.7, abstention 100. Under the official template, most of
-the movement is preference (81.7 to 41.7): with the operator's settings in context
+By type, on the website's basis (60 per type over two runs, abstention counted
+inside its type and also apart; the quoted column reproduces WEBSITE-FIGURES.md):
+
+| type | own reader, quoted | own reader, isolated | template, quoted | template, isolated |
+|---|---|---|---|---|
+| knowledge-update | 96.7 | 95.0 | 93.3 | 86.7 |
+| single-session-user | 90.0 | 91.7 | 96.7 | 96.7 |
+| multi-session | 93.3 | 88.3 | 93.3 | 88.3 |
+| temporal reasoning | 90.0 | **81.7** | 93.3 | 86.7 |
+| single-session-preference | 43.3 | 30.0 | 81.7 | **41.7** |
+| single-session-assistant | 26.7 | 26.7 | 35.0 | 35.0 |
+| abstention (inside the types) | 100 (20/20) | 100 (20/20) | 85.0 (17/20) | 80.0 (16/20) |
+
+Under the official template, most of the movement is preference (81.7 to 41.7): with the operator's settings in context
 the judge credited personalised answers it does not credit on its own prompt. A
 second isolated pass over run B gave the same total (134/180), so the corrected figure
 is stable. Results: `official-rejudge-isolated`, `official-reader-rejudge-isolated`
@@ -102,15 +112,17 @@ Mem0's sampler at `per_type=10, seed=42`: 60 questions, 2,887 sessions, two runs
 settings withheld, anonymous-user instruction on, prompt budget 20,000 characters,
 harness `1cb8fd5`. A `per_type=5` run (30 questions) went first as the cost pilot.
 
+Abstention questions are counted inside their type and also apart, as on the oracle.
+
 | type | run A | run B | mean |
 |---|---|---|---|
-| single-session-user | 8/8 | 8/8 | 100 |
-| abstention | 4/4 | 4/4 | 100 |
-| knowledge-update | 8/9 | 7/9 | 83.3 |
+| single-session-user | 10/10 | 10/10 | 100 |
+| knowledge-update | 9/10 | 8/10 | 85.0 |
 | temporal-reasoning | 8/10 | 7/10 | 75.0 |
-| multi-session | 5/9 | 4/9 | 50.0 |
+| multi-session | 6/10 | 5/10 | 55.0 |
 | single-session-preference | 3/10 | 4/10 | 35.0 |
 | single-session-assistant | 1/10 | 2/10 | 15.0 |
+| abstention (inside the types) | 4/4 | 4/4 | 100 |
 | **official judge** | **37/60, 61.7%** | **36/60, 60.0%** | **60.8%, 73/120, 95% [52, 69]** |
 
 The pilot scored 17/30 (56.7%). The two runs disagree on 9 of 60 questions. The weak
@@ -148,8 +160,12 @@ Not edited; for the owner to apply.
 - **LongMemEval oracle, quotable**: "On LongMemEval's oracle setting, 68.9% with
   Engraphy's own reader and 72.5% with the official answer template, mean of two runs,
   graded by the official judge prompts."
+- **Per-type table**, Engraphy's reader / official template: knowledge-update 95.0 /
+  86.7, temporal reasoning 81.7 / 86.7, multi-session 88.3 / 88.3,
+  single-session-user 91.7 / 96.7, single-session-preference 30.0 / 41.7,
+  single-session-assistant 26.7 / 35.0, abstention 100% (20/20) / 80.0% (16/20).
 - **Per-type line**: "90% or more on LongMemEval's knowledge-update and
-  single-session-user questions" (94.6 and 91.1). Temporal reasoning is 81.7.
+  single-session-user questions with Engraphy's own reader" (95.0 and 91.7).
 - **Against the paper's oracle baseline**: "gpt-4o reading the raw evidence sessions
   at 87.0%, Engraphy is behind under both conventions: 68.9% (64 to 73) and 72.5%
   (68 to 77)."
@@ -168,10 +184,23 @@ Not edited; for the owner to apply.
 
 ## 6. For the owner
 
-- **The operator's name remains in public git history.** Earlier commits of
-  `EngraphyLabs/engraphy-benchmarks`, before `5c20e76`, carry the operator's first
-  name in four committed official-reader files. The current tree is clean. Rewriting
-  history is the owner's decision; nothing here rewrites it.
+- **The operator's name remains in public git history.** Audited 2026-11-13 over
+  every origin branch of `EngraphyLabs/engraphy-benchmarks`. The account email
+  occurs nowhere. The name occurs three ways:
+  - **Model output naming the benchmark user (the leak).** Four
+    `official-reader/results.jsonl` files under `results/longmemeval/`
+    (`lme-oracle-a`, `-b`, `lme-oracle-n30-a`, `-b`), added in `4f08917`,
+    `6e28ce5` and `7fcfddd`. Scrubbed at the tip by `5c20e76`; still in those
+    commits.
+  - **Staged memory notes naming the owner.**
+    `analysis/PENDING-MEMORY-2026-11-10-oracle-fixes.md` in `7bdc0b2` and
+    `5d85bc6`, changed to "the owner" by `e382731`.
+    `analysis/PENDING-MEMORY-2026-10-15-benchmark-expansion.md` from `84af520`,
+    changed to "the owner" at the tip in this queue's last commit.
+  - **Authorship, by design.** The `NOTICE` copyright line and the `devon-clarkk`
+    GitHub handle in repository URLs.
+
+  Rewriting history is the owner's decision; nothing here rewrites it.
 - **Not yet pushed.** On `analysis/benchmark-expansion`, origin has `54153eb`; the
   commits after it (`3c2b5da` onward) are local.
 - The `per_type=1` S sample of 2026-11-10 ran without the anonymous-user instruction;

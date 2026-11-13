@@ -86,6 +86,6 @@ Engraphy leads outright on no benchmark.
   and 82.2% with the official template, against gpt-4o's raw-read 87.0. There is no
   LongMemEval-S figure.
 - **Not applied:** the two oracle levers (keeping assistant turns, and a reader
-  that answers from facts). They are Devon's decision.
+  that answers from facts). They are the owner's decision.
 - Verdict: analysis/2026-10-16-benchmark-expansion-verdict.md.
 

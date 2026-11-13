@@ -29,7 +29,7 @@ about 5% and the mean about 47. Weakest: summarization and event_ordering 29.2. 
 
 2026-11-13, Mem0 sampler per_type=10 seed 42, two runs, harness engraphy-bench-lme
 1cb8fd5, settings withheld, anonymous-user instruction on: 37/60 and 36/60, 95% [52, 69].
-Weak types: single-session-assistant 15, preference 35, multi-session 50. Measured
+Weak types: single-session-assistant 15, preference 35, multi-session 55 (abstention counted inside its type). Measured
 1,306 extractor output tokens per session and 18 to 20 weekly points per 60 questions:
 a full 500-question run is about 160 weekly points (more than a week at the 95%
 ceiling) or about $670 through the Batch API.
