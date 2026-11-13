@@ -1,0 +1,284 @@
+{
+  "instrument": "bench.longmemeval_pass",
+  "source_run": "lme-s-pt10-a",
+  "source_engine_git_sha": "1cb8fd5d318052c83b88cfb65704de75b863e643",
+  "engine_git_sha": "1cb8fd5d318052c83b88cfb65704de75b863e643",
+  "git_tree_dirty": false,
+  "cli_settings_isolated": true,
+  "arm": "llm_wide-conversational/search_only/always_distinct/k25/official",
+  "dataset": {
+    "path": "longmemeval/longmemeval_s_cleaned.json",
+    "digest": "sha256:d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "questions_in_file": 500
+  },
+  "haystacks": [
+    "c960da58",
+    "726462e0",
+    "94f70d80",
+    "ad7109d1",
+    "75499fd8",
+    "21436231",
+    "36580ce8",
+    "3d86fd0a",
+    "15745da0_abs",
+    "bc8a6e93_abs",
+    "0a995998",
+    "6cb6f249",
+    "2ce6a0f2",
+    "gpt4_d12ceb0e",
+    "10d9b85a",
+    "81507db6",
+    "edced276_abs",
+    "35a27287",
+    "32260d93",
+    "195a1a1b",
+    "caf03d32",
+    "09d032c9",
+    "1da05512",
+    "b0479f84",
+    "07b6f563",
+    "1c0ddc50",
+    "0a34ad58",
+    "7405e8b1",
+    "77eafa52",
+    "0ea62687",
+    "gpt4_59149c77",
+    "gpt4_1d4ab0c9",
+    "gpt4_7ddcf75f",
+    "gpt4_85da3956",
+    "71017277",
+    "4dfccbf8",
+    "gpt4_2d58bcd6",
+    "982b5123",
+    "gpt4_2c50253f",
+    "a3045048",
+    "a1eacc2a",
+    "184da446",
+    "0f05491a",
+    "5a4f22c0",
+    "618f13b2",
+    "18bc8abd",
+    "50635ada",
+    "dfde3500",
+    "06db6396",
+    "2133c1b5_abs",
+    "4c36ccef",
+    "ceb54acb",
+    "0e5e2d1a",
+    "58470ed2",
+    "71a3fd6b",
+    "3249768e",
+    "e982271f",
+    "a40e080f",
+    "e48988bc",
+    "778164c6"
+  ],
+  "retrieval_configs": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "strategy": "search_only",
+      "limit": 25,
+      "detail": "full"
+    }
+  },
+  "role_models": {
+    "reader": {
+      "source": "the run's own reader answers"
+    },
+    "judge": {
+      "provider": "claude-cli",
+      "model": "claude-sonnet-5"
+    }
+  },
+  "conventions": {
+    "label": "graded under LongMemEval's official judge prompts",
+    "source": {
+      "repository": "https://github.com/xiaowu0162/LongMemEval",
+      "commit": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+      "files": [
+        "src/evaluation/evaluate_qa.py",
+        "src/generation/run_generation.py"
+      ],
+      "license": "MIT"
+    },
+    "vendored": {
+      "evaluate_qa.upstream.py": "sha256:ecce9c4c79dc89d99534ac17b383a5cbb5b9f0c69ee98adaf0684742e3d95251",
+      "run_generation.upstream.py": "sha256:4f1eb3c69d7ad40f04065b9c0bc86f6582441018fc6ff751d162d66c95baf672"
+    },
+    "reader": "engraphy",
+    "answer_template_sha256": null,
+    "reproduced": [
+      "judge prompts: upstream get_anscheck_prompt, compiled from the pinned file and called as is, one prompt per question type, abstention prompt for _abs",
+      "judge prompt is the whole user turn, no system prompt",
+      "correct iff 'yes' appears in the lower-cased reply, as evaluate_qa.py reads it",
+      "one judge pass; every question counts, abstention included"
+    ],
+    "differences": [
+      "judge is the run's Claude judge model through the Claude Code CLI, not gpt-4o-2024-08-06 at temperature 0 with a 10-token limit; raw replies stored",
+      "memories are Engraphy's, retrieved by Engraphy's search at the run's width",
+      "answers are Engraphy's shipped reader, unchanged, as vendors report with their own answerer"
+    ]
+  },
+  "questions": 60,
+  "questions_without_saved_envelope": [],
+  "aggregate": {
+    "llm_wide-conversational/search_only/always_distinct/k25/official": {
+      "overall": {
+        "n": 60,
+        "correct": 37,
+        "accuracy": 0.6167,
+        "wilson_95": [
+          0.4902,
+          0.7291
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 24794,
+        "payload_bytes_p95": 36742,
+        "payload_bytes_mean": 26394,
+        "accuracy_per_1k_bytes": 0.0234,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 5.662
+      },
+      "overall_excl_adversarial": {
+        "n": 56,
+        "correct": 33,
+        "accuracy": 0.5893,
+        "wilson_95": [
+          0.4588,
+          0.7083
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 24732,
+        "payload_bytes_p95": 36742,
+        "payload_bytes_mean": 26399,
+        "accuracy_per_1k_bytes": 0.0223,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 5.614
+      },
+      "categories": {
+        "knowledge-update": {
+          "n": 10,
+          "correct": 9,
+          "accuracy": 0.9,
+          "wilson_95": [
+            0.5958,
+            0.9821
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 24610,
+          "payload_bytes_p95": 32238,
+          "payload_bytes_mean": 25830,
+          "accuracy_per_1k_bytes": 0.0348,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 6.102
+        },
+        "multi-session": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6,
+          "wilson_95": [
+            0.3127,
+            0.8318
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 26824,
+          "payload_bytes_p95": 36964,
+          "payload_bytes_mean": 27435,
+          "accuracy_per_1k_bytes": 0.0219,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 5.505
+        },
+        "single-session-assistant": {
+          "n": 10,
+          "correct": 1,
+          "accuracy": 0.1,
+          "wilson_95": [
+            0.0179,
+            0.4042
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 24965,
+          "payload_bytes_p95": 43873,
+          "payload_bytes_mean": 27653,
+          "accuracy_per_1k_bytes": 0.0036,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 5.726
+        },
+        "single-session-preference": {
+          "n": 10,
+          "correct": 3,
+          "accuracy": 0.3,
+          "wilson_95": [
+            0.1078,
+            0.6032
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 24351,
+          "payload_bytes_p95": 32282,
+          "payload_bytes_mean": 24264,
+          "accuracy_per_1k_bytes": 0.0124,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 6.264
+        },
+        "single-session-user": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "wilson_95": [
+            0.7225,
+            1.0
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 26148,
+          "payload_bytes_p95": 36742,
+          "payload_bytes_mean": 27313,
+          "accuracy_per_1k_bytes": 0.0366,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 5.705
+        },
+        "temporal-reasoning": {
+          "n": 10,
+          "correct": 8,
+          "accuracy": 0.8,
+          "wilson_95": [
+            0.4902,
+            0.9433
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 25995,
+          "payload_bytes_p95": 30145,
+          "payload_bytes_mean": 25868,
+          "accuracy_per_1k_bytes": 0.0309,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 5.461
+        }
+      }
+    }
+  },
+  "quota_stop": false,
+  "rows_answered_but_ungraded": 0,
+  "finished_at": "2026-11-13T06:05:58.533018+00:00"
+}
