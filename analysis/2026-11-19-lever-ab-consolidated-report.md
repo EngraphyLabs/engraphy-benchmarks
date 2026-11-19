@@ -1,0 +1,163 @@
+# Lever A/B, consolidated report, 2026-11-19
+
+Every lever from the competitor research that this session could build in the
+benchmark harness, measured against the shipped baseline on our own fixed judge.
+Pre-registration: `analysis/2026-11-19-lever-ab-preregistration.md` (`e3b72b3`, with
+the reranking addendum `ebb6bde`), committed before any measured call. Results:
+`results/levers/` (`329e6da`, `77a7e2c`), recomputable with
+`scripts/lever_compare.py`. Harness `engraphy-bench-lme`, branch
+`bench/levers-20261119` (`66f5231` to `9814b63`); `git diff aa7daa2 -- engraphy/` is
+empty, and no shipped default changed.
+
+## Headline
+
+**None of the literature levers replicated or cleared the keep rule on our own
+fixed-judge evaluation.** Chain-of-Note, session dates, date-sorted reading and
+reranking with adaptive k move nothing outside judge noise. The assistant-turns
+extractor lifts its own category from 23 to 88 but fails the abstention bar, and
+reranking on top of it does not repair that: it makes temporal reasoning and
+multi-session significantly worse. The one promising fix not yet tested is a
+**speaker-aware reader**: use assistant-attributed memories only for "what did you
+tell me" questions. The speaker is already recorded in each memory's verbatim source.
+
+## Method
+
+- **Baseline (B0):** the shipped reader (grounded stance, verify contract, prose
+  rendering, Opus 4.8) re-reading each run's saved envelopes.
+- **Settings:** `ENGRAPHY_BENCH_CLI_ISOLATE_SETTINGS=1` and
+  `ENGRAPHY_BENCH_ANONYMOUS_USER=1` for every arm.
+- **Judge:** LongMemEval's official judge prompts, Claude Sonnet 5, one pass.
+- **Noise floor:** the baseline was read twice (B0, B0'). B0' against B0 is the
+  reader-plus-judge noise. On the oracle it differs from B0 on 42 of 360 questions
+  (17 up, 25 down, net −8); on S on 11 of 120 (4 up, 7 down).
+- **Testbeds:**
+  - LongMemEval oracle, runs `lme-oracle-n30-a` and `-b`: the same 180 questions,
+    360 paired reads.
+  - LongMemEval-S, runs `lme-s-pt10-a` and `-b`: the same 60 questions, 120 paired
+    reads.
+- **Keep rule (pre-registered):** the overall or the target category improves with
+  p < 0.05 (exact sign test on the questions whose verdict differs); the net gain
+  exceeds the B0 against B0' net; the overall is not lower; and abstention loses at
+  most 2 more questions than B0.
+- **Small batches:** each new arm first ran on 30 dev-half questions. No prompt or
+  threshold was changed after a small batch.
+
+## Results, oracle, 360 paired reads (deltas in points against B0)
+
+| category | B0 | B0' | CoN prose | CoN JSON | date-annotate | date-sort | rerank-adaptive | asst-turns | asst + rerank |
+|---|---|---|---|---|---|---|---|---|---|
+| overall | 68.3 | −2.2 | +0.3 | −0.8 | −1.7 | +0.3 | −1.7 | +4.7 | +4.2 |
+| knowledge-update | 96.7 | −1.7 | 0.0 | −1.7 | +3.3 | −1.7 | −5.0 | −5.0 | −1.7 |
+| multi-session | 81.7 | −5.0 | +5.0 | 0.0 | −10.0 | −3.3 | −3.3 | −8.3 | **−16.7** |
+| single-session-assistant | 23.3 | +1.7 | +3.3 | 0.0 | +3.3 | +3.3 | +1.7 | **+65.0** | **+65.0** |
+| single-session-preference | 31.7 | −3.3 | −8.3 | −6.7 | −6.7 | +3.3 | −5.0 | −5.0 | 0.0 |
+| single-session-user | 91.7 | 0.0 | +1.7 | +3.3 | +3.3 | 0.0 | +1.7 | −1.7 | −1.7 |
+| temporal-reasoning | 85.0 | −5.0 | 0.0 | 0.0 | −3.3 | 0.0 | 0.0 | **−16.7** | **−20.0** |
+| abstention (20) | 95.0 | +5.0 | 0.0 | 0.0 | +5.0 | 0.0 | +5.0 | −15.0 | −15.0 |
+| overall up / down | | 17 / 25 | 18 / 17 | 19 / 22 | 15 / 21 | 24 / 23 | 14 / 20 | 53 / 36 | 55 / 40 |
+| overall p | | 0.28 | 1.0 | 0.76 | 0.41 | 1.0 | 0.39 | 0.089 | 0.15 |
+
+Bold deltas are significant at p < 0.05:
+- single-session-assistant +65.0: 39 up, 0 down, p < 0.001 in both arms;
+- asst-turns temporal −16.7: 3 up, 13 down, p = 0.021;
+- asst + rerank temporal −20.0: 2 up, 14 down, p = 0.004;
+- asst + rerank multi-session −16.7: 4 up, 14 down, p = 0.031.
+
+## Results, LongMemEval-S, 120 paired reads (deltas in points against B0)
+
+| category | B0 | B0' | CoN prose | CoN JSON | date-annotate | date-sort | rerank-adaptive |
+|---|---|---|---|---|---|---|---|
+| overall | 63.3 | −2.5 | +5.0 | +0.8 | −1.7 | −3.3 | +1.7 |
+| knowledge-update | 80.0 | 0.0 | +10.0 | +5.0 | +10.0 | +5.0 | +10.0 |
+| multi-session | 65.0 | +5.0 | +15.0 | +15.0 | −5.0 | −5.0 | −5.0 |
+| single-session-assistant | 15.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| single-session-preference | 35.0 | −10.0 | +5.0 | −15.0 | −5.0 | −5.0 | +10.0 |
+| single-session-user | 100.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| temporal-reasoning | 85.0 | −10.0 | 0.0 | 0.0 | −10.0 | −15.0 | −5.0 |
+| overall up / down | | 4 / 7 | 8 / 2 | 4 / 3 | 7 / 9 | 5 / 9 | 7 / 5 |
+| overall p | | 0.55 | 0.11 | 1.0 | 0.80 | 0.42 | 0.77 |
+
+20 questions per type (8 abstention): no S category delta is significant.
+
+## Verdict per lever
+
+| lever | arm | cleared judge noise? | cost | verdict | engine PR? |
+|---|---|---|---|---|---|
+| 1, Chain-of-Note | `con-prose` | No. Oracle +0.3. S +5.0 (p = 0.11), mostly in the dev half; the held-out test half is 3 up, 2 down. Preference, the research's target, falls 8.3 on the oracle. | +54% reader output (266 against 173 tokens a question), no extra calls | drop | No. Re-test only on a larger S sample. |
+| 1, Chain-of-Note | `con-json` | No; the JSON rendering is level or worse than prose everywhere. | as `con-prose` | drop | No |
+| 2a, session dates | `date-annotate` | No. Overall −1.7; temporal −3.3 on the oracle and −10.0 on S. | none; harness-side | drop | No |
+| 2b, date-sorted reading | `date-sort` | No. Overall +0.3; temporal 0.0 on the oracle and −15.0 on S. | none | drop | No |
+| 3, rerank with adaptive k | `rerank-adaptive` | No. Oracle −1.7 (p = 0.39), S +1.7 (p = 0.77). | one extra Sonnet call a question (about 130 output tokens); envelopes cut to about a third | drop | No |
+| 5, assistant turns | `asst-scoped` | Yes for its category: +65.0, p < 0.001. Fails the abstention bar: 3 more lost, against a bar of 2. Temporal −16.7 (p = 0.021). | store +49%; envelopes 24 KB against 14 KB a question | not kept as is | Not yet: the speaker-aware reader below first |
+| 3 + 5 | `asst-rerank` | Keeps the +65.0. Fails abstention (3 lost); temporal −20.0 (p = 0.004) and multi-session −16.7 (p = 0.031) against B0. Against `asst-scoped` alone: 17 up, 19 down. | as levers 3 and 5 together | drop | No |
+
+Session dates are a harness realism fix as well as a lever: the baseline shows the
+2026 ingest date beside a question dated years earlier. Correcting it changes nothing
+measurable, so the baseline's temporal figure is not depressed by the wrong date.
+
+## The assistant-turns loss is reader distraction, not crowd-out
+
+The earlier reading of lever 5 (2026-11-10) attributed its temporal loss to user
+events crowded out of the top 25. Measured this session, that is not the main cause:
+
+- On the oracle, a question's whole store is 9 to 12 memories at the median, 14 on
+  the assistant-turns store.
+- Of the 36 questions lever 5 lost against B0, 27 had every memory in their store
+  already in front of the reader. Only 9 envelopes were at the 25-result cap.
+- So the reader had the user's facts and answered wrongly anyway. The assistant
+  memories distract it: it treats what the assistant said as facts about the user.
+  That is also how abstention fails.
+- Reranking cannot fix this. It removes memories, keeping 4.8 of 13.7 on average,
+  and temporal and multi-session questions need several memories together.
+
+**The candidate fix is a speaker-aware reader.** It would mark each memory as
+user-stated or assistant-stated (the speaker is in the verbatim source,
+`user:` or `assistant:`), and use assistant-stated memories only for questions about
+what the assistant said. It is the next arm in the queue, pre-registered before it
+runs.
+
+## The engine's 25-result search cap
+
+`engraphy/core/search.py:31`, `_MAX_LIMIT = 25`; each search leg also keeps its top 30
+before fusion. A width-50 search returns the same 25 results. Measured: 178, 180, 179,
+180, 60 and 60 questions per run match their saved width-25 envelope exactly, the rest
+in order only.
+
+- The pre-registered "retrieve 50, rerank down" therefore ran on the engine's 25.
+  This makes no difference on the oracle, where each question's whole store fits in
+  25, but it does on S, where a question's scope holds about 160 memories.
+- Time-aware query expansion (lever 2c) inside a 25-result pool reduces to
+  date-sort, already measured as level, so it was not run.
+- Both need a width above 25. The queue opens a flagged engine pull request that
+  raises the cap for benchmark retrieval only, default unchanged.
+
+## Redaction
+
+Every committed lever file passes `check_clean`. One reranked answer
+(`lme-oracle-n30-a/rerank-adaptive`, a multi-session question) named the user after
+the operator. It came from oracle memories ingested before the extractor's
+anonymous-user instruction existed, and the reader-side instruction did not prevent
+it in that one answer. The redaction scrubbed it to `[operator]`. It is the only one
+in the 4,200 committed lever answers. Stores ingested from now on use the extractor
+instruction as well.
+
+## Spend
+
+Weekly usage went from 72% to 93% for the whole session, under ceilings of 90% and
+then 95%, with the gate checked before every arm:
+
+| pass | weekly points |
+|---|---|
+| 180-question reader pass | about 0.75 |
+| with the reranker | about 1 |
+| 60-question S pass | about 0.25 |
+
+## Queued after the 09:00 reset, gate-checked before every arm, HALT at 95%
+
+1. **Speaker-aware reader on the assistant-turns store.** This is the candidate fix
+   for that category. Pre-registered first; small batch first; then oracle A and B
+   against B0 and against `asst-scoped`.
+2. **Flagged engine pull request** raising the search cap for benchmark retrieval.
+   Then a true retrieve-50 rerank and time-aware query expansion on S.
+3. **Multi-key indexing on S**, on cloned stores, with keys added beside the
+   memories, never replacing them.
