@@ -132,3 +132,34 @@ and abstention. It is the candidate fix for the assistant-turns category if it k
 the single-session-assistant gain, loses no category significantly against B0, and
 loses at most 2 abstention questions. Small batch first: 30 dev-half questions of
 `lme-oracle-fix-asst-a`; the full arms run only if every answer parses.
+
+## 8. Addendum, 2026-11-19 night: retrieval at width 50, and multi-key indexing
+
+Written before any call of these arms. Both run on LongMemEval-S (`lme-s-pt10-{a,b}`,
+120 paired reads), the only testbed where a question's scope exceeds 25 memories.
+
+**Width 50.** Engine draft pull request EngraphyLabs/engraphy#39 adds
+`ENGRAPHY_SEARCH_WIDTH`, off by default. With it set to 50,
+`bench.wide_envelopes --name envelopes-k50w` saved 48 to 50 results per question
+(median 50); the first 25 equal the saved envelope in 56 and 60 of 60 questions.
+
+| arm | envelopes | transform | role |
+|---|---|---|---|
+| `wide50` | `envelopes-k50w` | none | width alone: the reader sees all 50 |
+| `rerank50` | `envelopes-k50w` | `rerank-adaptive` (unchanged: scores 2 or 3 kept, at least 5, at most 25) | lever 3 as first registered |
+| `time-expand50` | `envelopes-k50w` | `time-expand` (in-range sessions first, cut to 25, oldest first) | lever 2c |
+
+Small batch first: 18 dev-half questions of `lme-s-pt10-a` (3 per type) through
+`time-expand50` and `rerank50`.
+
+**Multi-key indexing.** Each S store is cloned row for row into a new space
+(`<space>-mk`), new node ids, the same bodies, embeddings and scopes. A model
+(Claude Sonnet 5, low effort, `bench/prompts/multikey.md`) writes for each memory its
+atomic facts, entities, key phrases and dates. These are appended to that memory's
+`extra_search`, and the embedding is recomputed through the engine's own
+`searchable_text` and `embed_document`. Titles and bodies are unchanged, so the
+reader sees exactly what it saw before. Arm `multikey`: the shipped search (width
+25) over the clone, read by the shipped reader, against B0.
+
+Keep rule: section 4, with primary categories multi-session and temporal reasoning
+for every arm in this section.
