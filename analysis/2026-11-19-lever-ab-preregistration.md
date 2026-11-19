@@ -83,3 +83,25 @@ A kept lever is then checked on LoCoMo: a stratified sample of 300 questions fro
 the `locomo-settle-a` envelopes, matched convention, isolated judge. A drop with
 p < 0.05, or a net loss over 1 point, blocks the engine PR. Engine code is touched
 only where a lever cannot be built in the harness, behind a flag, in a pull request.
+
+## 6. Addendum, 2026-11-19 evening: the reranking arms and the combined arm
+
+Written after levers 1, 2a, 2b and 5 were measured (commit `329e6da`) and before any
+reranking call. Spend ceiling raised by the owner to 95% weekly.
+
+**Wider envelopes.** `bench.wide_envelopes --k 50` searches each run's kept store
+again with the run's own arm at width 50, through the same `SearchOnly` path, and
+checks that the first 25 results equal the run's saved envelope.
+
+| arm | source envelopes | transform | compared with |
+|---|---|---|---|
+| `rerank-adaptive` | `lme-oracle-n30-{a,b}` and `lme-s-pt10-{a,b}`, k 50 | `rerank-adaptive` (section 3) | B0 |
+| `asst-rerank` | `lme-oracle-fix-asst-{a,b}`, k 50 | `rerank-adaptive` | B0 for the keep rule; `asst-scoped` descriptively |
+
+`asst-rerank` is lever 3 applied to lever 5's store: the question is whether reranking
+with adaptive k recovers the temporal reasoning lever 5 lost, keeps its
+single-session-assistant gain, and brings abstention within the bar. It is judged by
+the section 4 keep rule against B0, with single-session-assistant and temporal
+reasoning as its primary categories. The reranker prompt (`bench/prompts/rerank.md`)
+and its thresholds are fixed as committed in `d18c8c3`; a small batch of 30 dev-half
+questions goes first, and any change after it is a format fix only, recorded.
