@@ -1,0 +1,85 @@
+# Lever A/B: the competitor-research levers, measured against the shipped baseline
+
+Date: 2026-11-19. Written before any model call of this experiment, so the arms,
+endpoints and keep rules below are pre-registered. Each lever is built as a
+measurable arm in the benchmark harness, not in the engine. Shipped engine defaults
+(`llm_wide` extractor, `grounded` reader, `k = 25` search) stay unchanged. Order, by
+evidence and cost: Chain-of-Note reading, time-aware retrieval, reranking with
+adaptive k, fact-augmented multi-key indexing, and the assistant-turns extractor.
+Graph memory is out of scope.
+
+Spend: every batch is gated by `ops/usage-watchdog/spend_gate.py` at a 90% weekly
+ceiling; the gate halts when telemetry is unreachable (checked by simulation on
+2026-11-19). Small batch first.
+
+Harness: `engraphy-bench-lme`, branch `bench/levers-20261119`, from `1cb8fd5`.
+`git diff aa7daa2 -- engraphy/` is empty.
+
+## 1. The baseline
+
+The shipped reader (grounded stance, verify contract, prose rendering, Opus 4.8)
+re-reads each run's saved envelopes, with `ENGRAPHY_BENCH_CLI_ISOLATE_SETTINGS=1`
+and `ENGRAPHY_BENCH_ANONYMOUS_USER=1`, graded by LongMemEval's official judge prompts
+on Claude Sonnet 5 (one pass). The published answers are not the baseline: they
+ran with neither flag. The baseline is read **twice** (B0, B0'). B0 against B0' is
+the noise floor of reader plus judge; every arm is paired against B0.
+
+## 2. Testbeds
+
+| testbed | questions | used for |
+|---|---|---|
+| LongMemEval oracle, runs `lme-oracle-n30-a` and `-b` | 180 per run, the same 180 questions; 360 paired reads | reader levers 1 and 5 |
+| LongMemEval-S, runs `lme-s-pt10-a` and `-b` | 60 per run, the same 60; 120 paired | every lever; the retrieval levers' main LongMemEval testbed (about 48 sessions per question, so retrieval has distractors to work against) |
+| BEAM-100K, runs `beam100k-{a,b}-c*` | 400 per run | retrieval levers 2 and 3, if its stores and session dates are intact, under BEAM's own rubric judge |
+
+The oracle's two runs ask the same questions, so run B replicates run A rather
+than holding questions out. Prompts are fixed in this document before measuring.
+The first small batch draws from the **dev half** (questions whose id hash is even,
+`--slice dev`); a fix found there is a format fix only, and is recorded. Every
+figure is reported on all questions and, separately, on the **test half**, which
+no development step has read.
+
+The oracle and S stores were ingested before the extractor's anonymous-user
+instruction existed, so their memories can name the user after the operator. Every
+arm and the baseline read the same memories, so the comparison is unaffected.
+
+## 3. The arms
+
+| lever | arm | what differs from B0 |
+|---|---|---|
+| 1 | `con-prose` | reader output contract `con`: a `NOTES:` section with one line per numbered memory that bears on the question, brief reasoning, then `ANSWER:` (text in `bench/core/answer.py`, `_CON_FORMAT`). The CLI route applies no output cap to any arm |
+| 1 | `con-json` | `con-prose`, with the envelope shown as a JSON array of the same fields (`render_envelope_json`) |
+| 2 | `date-annotate` | each memory shows the date of the session it was extracted from, mapped through the store's `source_session`; the ingest-time `recorded` date is dropped |
+| 2 | `date-sort` | `date-annotate`, with the memories ordered oldest to newest |
+| 2 | `time-expand` | `date-sort`, retrieving 50 and keeping first the memories whose session falls in a time range a model extracts from the question and its date, then the rest by rank, cut to 25 |
+| 3 | `rerank-adaptive` | retrieve 50; a model scores each memory 0 to 3 for the question; keep those scored 2 or 3, ordered by score then rank, at least 5 and at most 25 |
+| 4 | `multikey` | a cloned store in which a model writes each memory's atomic facts, entities, key phrases and dates into `extra_search` (the engine's existing search-text column, which feeds both full-text search and the embedding); bodies unchanged; same search at k 25 |
+| 5 | `asst-scoped` | the shipped reader over the `lme-oracle-fix-asst-{a,b}` envelopes (extractor `llm_wide_asst`, which keeps the assistant's statements), against B0 on the same questions |
+
+Lever 2's `date-annotate` corrects a harness artefact: the baseline shows the 2026
+ingest date beside a question dated years earlier, where a deployment would show a
+date close to the conversation. If it lifts, it is reported as a harness realism
+fix as well as a lever, and the later retrieval arms are compared against it too.
+
+## 4. Endpoints and keep rule
+
+Pooled over the testbed's runs, paired by question:
+
+- **Primary:** overall accuracy and the lever's target category: preference and
+  overall for lever 1, temporal reasoning for 2, multi-session and temporal for 3,
+  multi-session for 4, single-session-assistant for 5.
+- **Significance:** exact two-sided sign test on the questions whose verdict
+  differs from B0 (McNemar).
+- **Keep** when the overall or the target category improves with p < 0.05, the net
+  gain exceeds the B0 against B0' net difference, the overall is not lower, and
+  abstention loses at most 2 more questions than B0 across the pooled runs.
+- Every other category delta is descriptive.
+- **Cost:** reader output tokens per question, extra model calls per question, and
+  weekly usage points per pass.
+
+## 5. Before any engine PR
+
+A kept lever is then checked on LoCoMo: a stratified sample of 300 questions from
+the `locomo-settle-a` envelopes, matched convention, isolated judge. A drop with
+p < 0.05, or a net loss over 1 point, blocks the engine PR. Engine code is touched
+only where a lever cannot be built in the harness, behind a flag, in a pull request.
