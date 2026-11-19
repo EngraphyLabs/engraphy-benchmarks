@@ -154,6 +154,20 @@ then 95%, with the gate checked before every arm:
 
 ## Queued after the 09:00 reset, gate-checked before every arm, HALT at 95%
 
+Built, tested and pre-registered before this report was closed:
+
+- **Speaker-aware reader.** Pre-registration section 7 (`298c41f`), harness
+  `817d0d4`.
+- **Search-width flag.** Draft engine pull request
+  [EngraphyLabs/engraphy#39](https://github.com/EngraphyLabs/engraphy/pull/39),
+  carried on the lever branch at `b93714a`. True width-50 envelopes are built for
+  both S runs.
+- **Multi-key indexing.** Harness `6b0cbc9`. Both S stores are cloned; the shipped
+  search over each un-augmented clone returns the saved envelopes exactly, for 60 of
+  60 questions per run.
+
+The queue runs in this order; each stage starts with its small batch:
+
 1. **Speaker-aware reader on the assistant-turns store.** This is the candidate fix
    for that category. Pre-registered first; small batch first; then oracle A and B
    against B0 and against `asst-scoped`.
