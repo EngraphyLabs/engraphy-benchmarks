@@ -95,18 +95,22 @@ Session dates are a harness realism fix as well as a lever: the baseline shows t
 2026 ingest date beside a question dated years earlier. Correcting it changes nothing
 measurable, so the baseline's temporal figure is not depressed by the wrong date.
 
-## The assistant-turns loss is reader distraction, not crowd-out
+## The assistant-turns loss is not crowd-out
 
 The earlier reading of lever 5 (2026-11-10) attributed its temporal loss to user
 events crowded out of the top 25. Measured this session, that is not the main cause:
 
 - On the oracle, a question's whole store is 9 to 12 memories at the median, 14 on
   the assistant-turns store.
-- Of the 36 questions lever 5 lost against B0, 27 had every memory in their store
-  already in front of the reader. Only 9 envelopes were at the 25-result cap.
-- So the reader had the user's facts and answered wrongly anyway. The assistant
-  memories distract it: it treats what the assistant said as facts about the user.
-  That is also how abstention fails.
+- Of the 36 questions lever 5 lost against B0, 29 had every active memory of their
+  scope in the envelope: counted in the store, by scope, against the envelope's
+  length. The other 7 envelopes held fewer.
+- So for most lost questions the reader had the user's facts and answered wrongly
+  anyway. The hypothesis under test is that the assistant memories distract it: that
+  it treats what the assistant said as facts about the user, and that abstention
+  fails the same way. The reader's `CHECK` lines paraphrase rather than quote titles,
+  so they cannot confirm which memory it relied on; the speaker-aware arm tests the
+  hypothesis directly.
 - Reranking cannot fix this. It removes memories, keeping 4.8 of 13.7 on average,
   and temporal and multi-session questions need several memories together.
 

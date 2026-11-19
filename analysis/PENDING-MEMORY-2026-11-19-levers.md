@@ -18,11 +18,12 @@ judge, anonymous-user instruction on. Results:
 Nothing was productionised and no engine default changed. Report: engraphy-benchmarks
 analysis/2026-11-19-lever-ab-consolidated-report.md (3c8e534).
 
-## Engraphy: the assistant-turns loss is reader distraction, not top-25 crowd-out
+## Engraphy: the assistant-turns loss is not top-25 crowd-out; distraction is the hypothesis
 
-Of the 36 oracle questions the assistant-turns extractor lost, 27 had every memory of
-their store in front of the reader (oracle stores are 9 to 14 memories at the median).
-The reader treats what the assistant said as facts about the user. Reranking removes
+Of the 36 oracle questions the assistant-turns extractor lost, 29 had every active
+memory of their scope in front of the reader (oracle stores are 9 to 14 memories at the
+median). The hypothesis, tested by the speaker-aware arm, is that the reader treats
+what the assistant said as facts about the user. Reranking removes
 evidence and makes it worse. The candidate fix is a speaker-aware reader: each memory
 tagged said_by from its verbatim source, and assistant memories used only for "what
 did you tell me" questions (harness 817d0d4, pre-registered 298c41f).

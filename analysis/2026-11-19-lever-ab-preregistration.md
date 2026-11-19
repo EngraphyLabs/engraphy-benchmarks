@@ -163,3 +163,9 @@ reader sees exactly what it saw before. Arm `multikey`: the shipped search (widt
 
 Keep rule: section 4, with primary categories multi-session and temporal reasoning
 for every arm in this section.
+
+**Correction to section 7, recorded before the arm ran.** Counted exactly, by scope in
+the store, 29 of lever 5's 36 lost questions had every active memory of their scope in
+the envelope (section 7 gave 27, from the 25-result cap). That the reader treats
+assistant statements as user facts is the hypothesis this arm tests, not a measured
+finding.
