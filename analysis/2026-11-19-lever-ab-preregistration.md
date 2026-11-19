@@ -105,3 +105,30 @@ the section 4 keep rule against B0, with single-session-assistant and temporal
 reasoning as its primary categories. The reranker prompt (`bench/prompts/rerank.md`)
 and its thresholds are fixed as committed in `d18c8c3`; a small batch of 30 dev-half
 questions goes first, and any change after it is a format fix only, recorded.
+
+## 7. Addendum, 2026-11-19 night: the speaker-aware reader
+
+Written after every arm in `analysis/2026-11-19-lever-ab-consolidated-report.md`
+(commit `3c8e534`) and before any speaker-aware call. Harness `817d0d4`.
+
+**Why.** Lever 5's losses are reader distraction: in 27 of its 36 lost questions every
+memory of the store was in front of the reader, which treated what the assistant said
+as facts about the user.
+
+**What.** Transform `speaker-tag` marks each memory `said_by` the user, the assistant,
+or both, from the speakers of its verbatim source turns (no model call). Reader flag
+`--speaker-aware` appends `SPEAKER_DIRECTIVE` (`bench/core/answer.py`) to the stance:
+answer questions about what the assistant said from the assistant's memories, and
+every other question from what the user said, using an assistant-only memory there
+only where the user's own words confirm it.
+
+| arm | envelopes | compared with |
+|---|---|---|
+| `asst-speaker` | `lme-oracle-fix-asst-{a,b}`, saved | B0 for the keep rule; `asst-scoped` descriptively |
+| `b0-speaker` | `lme-oracle-n30-{a,b}`, saved | B0: the directive must not cost the shipped store |
+
+Primary categories for `asst-speaker`: single-session-assistant, temporal reasoning
+and abstention. It is the candidate fix for the assistant-turns category if it keeps
+the single-session-assistant gain, loses no category significantly against B0, and
+loses at most 2 abstention questions. Small batch first: 30 dev-half questions of
+`lme-oracle-fix-asst-a`; the full arms run only if every answer parses.
