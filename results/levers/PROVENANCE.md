@@ -23,3 +23,17 @@ Recompute any comparison with:
 
     python scripts/lever_compare.py results/levers/lme-oracle-n30-a \
         results/levers/lme-oracle-n30-b --base b0 --arm con-prose
+
+## Reranking arms, 2026-11-19 evening
+
+Harness `9814b63` (adds `bench.wide_envelopes`). Arms `rerank-adaptive` (oracle and S)
+and `asst-rerank` (the assistant-turns store, under `lme-oracle-n30-{a,b}/` beside the
+baseline), and the small batch `sb-rerank-adaptive`. Each reads the run's
+`envelopes-k50.jsonl`. The engine caps a search at 25 results (`_MAX_LIMIT` in
+`engraphy/core/search.py`), so a width-50 search returns the same 25 as the saved
+envelope: 178, 180, 179, 180, 60 and 60 of the questions match their saved envelope
+exactly in order, and the rest differ in order only. The reranker's candidate pool
+is therefore the engine's 25. Each row records the reranker's scores and how many
+memories it kept (`lever`). One reranked answer named the user after the operator,
+from memories ingested before the extractor's anonymous-user instruction; it is
+scrubbed to `[operator]`.
