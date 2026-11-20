@@ -179,3 +179,41 @@ The queue runs in this order; each stage starts with its small batch:
    Then a true retrieve-50 rerank and time-aware query expansion on S.
 3. **Multi-key indexing on S**, on cloned stores, with keys added beside the
    memories, never replacing them.
+
+## Update, 2026-11-20: the speaker-aware reader (queue stage a)
+
+Run 2026-11-20 09:05 to 09:37, after the weekly reset, harness `817d0d4`, pre-registered
+in section 7 (`298c41f`). Small batch 30 of 30 parsed; 442 memories tagged. Weekly
+usage 0% to 3% for the five passes.
+
+| category | B0 | asst-scoped | asst-speaker | asst-speaker against B0: up / down, p |
+|---|---|---|---|---|
+| overall | 68.3 | 73.1 | 72.5 | 56 / 41, p = 0.16 |
+| single-session-assistant | 23.3 | 88.3 | 86.7 | 38 / 0, p < 0.001 |
+| temporal-reasoning | 85.0 | 68.3 | 68.3 | 4 / 14, **p = 0.031** |
+| multi-session | 81.7 | 73.3 | 71.7 | 7 / 13, p = 0.26 |
+| knowledge-update | 96.7 | 91.7 | 91.7 | 0 / 3, p = 0.25 |
+| single-session-preference | 31.7 | 26.7 | 25.0 | 4 / 8, p = 0.39 |
+| single-session-user | 91.7 | 90.0 | 91.7 | 3 / 3, p = 1.0 |
+| abstention (20) | 95.0 | 80.0 | 85.0 | 1 / 3, p = 0.63 |
+
+- **Against `asst-scoped`**, the same store read without the speaker tags, it changes
+  nothing: 22 up, 24 down, every category within 1.7 points.
+- **Keep rule.** It keeps the single-session-assistant gain, and abstention is now
+  exactly at the bar: 2 more lost than B0, net. But temporal reasoning loses
+  significantly against B0, so section 7's condition fails. **Drop.** It is not the
+  fix for the assistant-turns category.
+- **The hypothesis is not supported.** Telling the reader who said each memory, and
+  to use the assistant's memories only for questions about the assistant, leaves the
+  temporal and multi-session losses exactly where they were. Mistaking assistant
+  statements for user facts does not explain them.
+- **Next to test.** The remaining explanation consistent with the data is the larger
+  envelope itself: the assistant store gives temporal and multi-session questions 18
+  to 22 memories against the baseline's 12 to 16. More near-relevant text alone could
+  cost the reader dates and counts. The direct test is the assistant-turns store
+  restricted, for each question, to the memories the baseline store would give, plus
+  only the assistant memories. That arm is not built.
+- **`b0-speaker`** (the directive on the shipped store) costs nothing measurable:
+  overall −1.4 (17 up, 22 down, p = 0.52). The reader adds about 1 output token a
+  question.
+- **Engine PR? No.**
