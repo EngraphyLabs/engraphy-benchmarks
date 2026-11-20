@@ -1,0 +1,209 @@
+{
+  "instrument": "bench.lever_ab",
+  "name": "multikey",
+  "source_run": "lme-s-pt10-a",
+  "source_engine_git_sha": "1cb8fd5d318052c83b88cfb65704de75b863e643",
+  "harness_git_sha": "23aacd14db53fc6431426ed6cedbc8299263ac13",
+  "git_tree_dirty": false,
+  "arm": "llm_wide-conversational/search_only/always_distinct/k25/multikey/lever-multikey",
+  "envelopes": "runs\\lme-s-pt10-a\\envelopes-multikey.jsonl",
+  "transform": {
+    "name": "none",
+    "note": "the run's saved envelope, unchanged"
+  },
+  "reader": {
+    "governing_skill": "skills/answer-discipline.md",
+    "governing_skill_sha256": "sha256:c3b00290fe684bcbf4a6c768f3596020e9feb21ae7bf6fd87ad05072a526bd4b",
+    "inference_stance": "grounded",
+    "speaker_aware": false,
+    "anonymous_user_instruction": true,
+    "output_format": "verify",
+    "output_contract": "## Output format for this evaluation\n\nYou are being evaluated, so you cannot ask the user or issue further tool calls -- answer only from the memory already provided in this message. Answer in one concise sentence, or a bare phrase where the question asks for a name, a date, a number, or a place. No preamble, no restating the question. If the memory neither states the answer nor supports a grounded inference, reply with exactly the single word INSUFFICIENT.\n\nLay out your reply as exactly two lines. The first line begins `CHECK:` and says, in a few words, who or what the question is about, the specific fact it asks for, and the title of the returned memory that states or supports that fact for that subject and occasion, or `none`. The second line begins `ANSWER:` and carries only your answer, in the form above; when you decline, it is exactly INSUFFICIENT. The grader sees only the text after `ANSWER:`.",
+    "reader_input_shape": "rendered_prose_v2",
+    "note": "The reader's governing instruction is the shipped skill file, loaded by path (sha256 verifiable against the committed file), applied under the 'grounded' inference stance the skill defines. A general output-format contract (INSUFFICIENT token + conciseness) is appended so answers are machine-scorable. skills/retrieval.md is not loaded: the reader issues no retrieval calls, so that guidance does not apply. The retrieval envelope is presented to the reader via render_envelope ('rendered_prose_v2': clean rank-ordered prose, scaffolding omitted, content faithful); envelope_bytes/sha256 still measure the canonical json envelope (the retrieval payload), of which the rendered input is a deterministic function.",
+    "model": "claude-opus-4-8",
+    "render": "prose",
+    "max_tokens": 1000,
+    "system_sha256": "68603da7ca014605b7971813b9700502c29b189cdfcb37c15022b2bf91ccac49"
+  },
+  "judge": {
+    "convention": "LongMemEval official judge prompts, one pass",
+    "model": "claude-sonnet-5"
+  },
+  "selection": {
+    "per_type": null,
+    "slice": "all",
+    "questions": 60,
+    "by_type": {
+      "knowledge-update": 10,
+      "single-session-preference": 10,
+      "multi-session": 10,
+      "single-session-assistant": 10,
+      "single-session-user": 10,
+      "temporal-reasoning": 10
+    }
+  },
+  "cli_settings_isolated": true,
+  "anonymous_user_instruction": true,
+  "aggregate": {
+    "llm_wide-conversational/search_only/always_distinct/k25/multikey/lever-multikey": {
+      "overall": {
+        "n": 60,
+        "correct": 30,
+        "accuracy": 0.5,
+        "wilson_95": [
+          0.3773,
+          0.6227
+        ],
+        "abstained": 17,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 24741,
+        "payload_bytes_p95": 32869,
+        "payload_bytes_mean": 25926,
+        "accuracy_per_1k_bytes": 0.0193,
+        "e2e_seconds_p50": 6.071,
+        "e2e_seconds_p95": 10.064,
+        "judge_seconds_p50": 5.807
+      },
+      "overall_excl_adversarial": {
+        "n": 56,
+        "correct": 27,
+        "accuracy": 0.4821,
+        "wilson_95": [
+          0.3567,
+          0.6099
+        ],
+        "abstained": 14,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 24698,
+        "payload_bytes_p95": 32869,
+        "payload_bytes_mean": 25891,
+        "accuracy_per_1k_bytes": 0.0186,
+        "e2e_seconds_p50": 6.058,
+        "e2e_seconds_p95": 10.064,
+        "judge_seconds_p50": 5.764
+      },
+      "categories": {
+        "knowledge-update": {
+          "n": 10,
+          "correct": 7,
+          "accuracy": 0.7,
+          "wilson_95": [
+            0.3968,
+            0.8922
+          ],
+          "abstained": 1,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 25147,
+          "payload_bytes_p95": 32863,
+          "payload_bytes_mean": 26138,
+          "accuracy_per_1k_bytes": 0.0268,
+          "e2e_seconds_p50": 6.275,
+          "e2e_seconds_p95": 10.064,
+          "judge_seconds_p50": 5.908
+        },
+        "multi-session": {
+          "n": 10,
+          "correct": 5,
+          "accuracy": 0.5,
+          "wilson_95": [
+            0.2366,
+            0.7634
+          ],
+          "abstained": 2,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 26692,
+          "payload_bytes_p95": 36700,
+          "payload_bytes_mean": 26769,
+          "accuracy_per_1k_bytes": 0.0187,
+          "e2e_seconds_p50": 6.071,
+          "e2e_seconds_p95": 12.153,
+          "judge_seconds_p50": 5.992
+        },
+        "single-session-assistant": {
+          "n": 10,
+          "correct": 1,
+          "accuracy": 0.1,
+          "wilson_95": [
+            0.0179,
+            0.4042
+          ],
+          "abstained": 8,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 25187,
+          "payload_bytes_p95": 31456,
+          "payload_bytes_mean": 26245,
+          "accuracy_per_1k_bytes": 0.0038,
+          "e2e_seconds_p50": 5.953,
+          "e2e_seconds_p95": 7.332,
+          "judge_seconds_p50": 5.683
+        },
+        "single-session-preference": {
+          "n": 10,
+          "correct": 1,
+          "accuracy": 0.1,
+          "wilson_95": [
+            0.0179,
+            0.4042
+          ],
+          "abstained": 3,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 24186,
+          "payload_bytes_p95": 32869,
+          "payload_bytes_mean": 24264,
+          "accuracy_per_1k_bytes": 0.0041,
+          "e2e_seconds_p50": 7.525,
+          "e2e_seconds_p95": 10.874,
+          "judge_seconds_p50": 6.199
+        },
+        "single-session-user": {
+          "n": 10,
+          "correct": 10,
+          "accuracy": 1.0,
+          "wilson_95": [
+            0.7225,
+            1.0
+          ],
+          "abstained": 2,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 24741,
+          "payload_bytes_p95": 36742,
+          "payload_bytes_mean": 26175,
+          "accuracy_per_1k_bytes": 0.0382,
+          "e2e_seconds_p50": 4.601,
+          "e2e_seconds_p95": 6.3,
+          "judge_seconds_p50": 5.821
+        },
+        "temporal-reasoning": {
+          "n": 10,
+          "correct": 6,
+          "accuracy": 0.6,
+          "wilson_95": [
+            0.3127,
+            0.8318
+          ],
+          "abstained": 1,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 25608,
+          "payload_bytes_p95": 30880,
+          "payload_bytes_mean": 25963,
+          "accuracy_per_1k_bytes": 0.0231,
+          "e2e_seconds_p50": 6.099,
+          "e2e_seconds_p95": 9.158,
+          "judge_seconds_p50": 5.264
+        }
+      }
+    }
+  },
+  "quota_stop": false,
+  "rows_answered_but_ungraded": 0,
+  "finished_at": "2026-11-20T03:57:18.479005+00:00"
+}

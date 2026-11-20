@@ -253,3 +253,50 @@ No category delta is significant; the largest is 4 up, 1 down.
   harness's `runs` directory. Earlier local commits of `results/levers` (from
   `329e6da` to `fedc091`, none pushed) recorded absolute paths that include the
   operator's user folder; the current tree has none.
+
+## Update, 2026-11-20: multi-key indexing on S (queue stage c)
+
+Run 2026-11-20 10:10 to 13:43, harness `23aacd1`, pre-registered in section 8
+(`aae8562`). Primary categories: multi-session and temporal reasoning. LongMemEval-S,
+120 paired reads against B0. Weekly usage went from 7% to 10%, almost all of it the
+key model.
+
+- **Augmentation.** Claude Sonnet 5 at low effort wrote keys for 9,604 of 9,624
+  memories in store A and 9,703 of 9,723 in store B, in 20-memory calls (482 and 487,
+  plus retries). 20 memories per store stayed without keys after three passes, a share
+  of 0.21%, under the pre-registered 2% limit. Summaries:
+  `results/levers/lme-s-pt10-{a,b}/_checks/multikey-augment.json`. The keys
+  themselves stay local, as they quote dataset text.
+- **Retrieval moved little.** Each question's 25 results share 92% to 93% of their
+  memories with the saved envelope (at least 80% for every question). The share of
+  answer sessions reached is 0.90 in both, with 6.7 evidence memories a question in
+  both (`scripts/lever_evidence_recall.py`).
+
+| category | B0 | multikey | up / down | p |
+|---|---|---|---|---|
+| overall | 63.3 | 55.8 (−7.5) | 3 / 12 | 0.035 |
+| knowledge-update | 80.0 | 80.0 | 2 / 2 | 1.0 |
+| multi-session | 65.0 | 50.0 (−15.0) | 0 / 3 | 0.25 |
+| single-session-assistant | 15.0 | 15.0 | 0 / 0 | 1.0 |
+| single-session-preference | 35.0 | 15.0 (−20.0) | 1 / 5 | 0.22 |
+| single-session-user | 100.0 | 100.0 | 0 / 0 | 1.0 |
+| temporal-reasoning | 85.0 | 75.0 (−10.0) | 0 / 2 | 0.50 |
+| abstention (8) | 100.0 | 87.5 | 0 / 1 | 1.0 |
+
+- **Verdict: drop.** The overall is lower against B0 (p = 0.035) and both primary
+  categories are lower. Against the repeat read B0' the overall is −5.0 (6 up, 12
+  down, p = 0.24), so part of the drop is reader noise. Either way the arm does not
+  lift, and the keys did not bring more evidence into the envelope.
+- **Why it does not help here.** The shipped search already reaches 90% of the answer
+  sessions on S at width 25. Extra keys change about two of the 25 memories a question
+  and leave that recall where it was.
+- **Engine PR? No.** The clones (`<space>-mk`) stay in the bench database for
+  re-reads.
+
+## Close of the queue
+
+All three post-reset stages ran to completion under the 60% weekly ceiling, ending at
+10% weekly usage. No lever from the competitor research clears the pre-registered keep
+rule on our fixed-judge evaluation, and none is recommended as an engine pull request.
+The next arm worth building is the envelope-size control for the assistant-turns
+extractor, described under stage (a).

@@ -1,0 +1,10 @@
+{
+  "space": "bench-lme-s-pt10-b-conversational-mk",
+  "memories": 9723,
+  "updated": 9703,
+  "without_keys": 20,
+  "without_keys_share": 0.0021,
+  "prompt": "multikey.md",
+  "batch": 20,
+  "model": "claude-sonnet-5"
+}

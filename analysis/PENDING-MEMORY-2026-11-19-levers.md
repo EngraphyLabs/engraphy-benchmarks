@@ -44,3 +44,16 @@ be deleted (del and fsutil both fail). The fix is to quit Docker Desktop, rename
 %LOCALAPPDATA%\Docker\run aside, and relaunch. It was applied 2026-07-21, 2026-08-21
 and 2026-11-19. Never use "Reset to factory defaults": it deletes the bench
 database volumes.
+
+## Engraphy: post-reset lever queue (2026-11-20): speaker-aware, width 50 and multi-key all dropped
+
+Scope proj-engraphy. Corrects the speaker-aware note above: the arm ran on 2026-11-20
+(harness 817d0d4) and did not support the hypothesis. It kept the assistant-turns gain
+(+63.3 on the oracle) but temporal stayed −16.7 (p = 0.031), the same as without the
+tags (22 up, 24 down against asst-scoped). The open explanation is envelope size; the
+untested control is the baseline's memories plus only the assistant memories.
+On LongMemEval-S with the PR #39 width at 50: width alone −3.3, rerank over 50 0.0,
+time-aware expansion +1.7, none significant. Multi-key indexing (Sonnet keys in
+extra_search on cloned stores, 99.8% keyed) scored −7.5 against B0 (p = 0.035; −5.0,
+p = 0.24, against the repeat read), with answer-session recall unchanged at 0.90.
+Report: engraphy-benchmarks analysis/2026-11-19-lever-ab-consolidated-report.md.
