@@ -6,7 +6,7 @@
   "harness_git_sha": "66f5231f5478f0a714db9bbaecf08d746176c15b",
   "git_tree_dirty": false,
   "arm": "llm_wide-conversational/search_only/always_distinct/k25/lever-b0b",
-  "envelopes": "C:\\Users\\devon\\Desktop\\PROJECTS\\Agentic AI Root\\engraphy-bench-lme\\runs\\lme-oracle-n30-a\\envelopes.jsonl",
+  "envelopes": "runs\\lme-oracle-n30-a\\envelopes.jsonl",
   "transform": {
     "name": "none",
     "note": "the run's saved envelope, unchanged"

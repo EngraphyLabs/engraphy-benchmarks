@@ -1,0 +1,15 @@
+{
+  "run_dir": "runs/lme-s-pt10-b",
+  "space_id": "bench-lme-s-pt10-b-conversational",
+  "extractor": "llm_wide",
+  "search_width_env": "50",
+  "search_caps": [
+    50,
+    50
+  ],
+  "k": 50,
+  "run_k": 25,
+  "questions": 60,
+  "first_run_k_match_saved": 60,
+  "first_run_k_differ": 0
+}

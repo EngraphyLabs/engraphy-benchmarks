@@ -6,7 +6,7 @@
   "harness_git_sha": "817d0d4191d8c02097d688cc4d1c97707e681b85",
   "git_tree_dirty": false,
   "arm": "llm_wide_asst-conversational/search_only/always_distinct/k25/lever-asst-speaker",
-  "envelopes": "C:\\Users\\devon\\Desktop\\PROJECTS\\Agentic AI Root\\engraphy-bench-lme\\runs\\lme-oracle-fix-asst-a\\envelopes.jsonl",
+  "envelopes": "runs\\lme-oracle-fix-asst-a\\envelopes.jsonl",
   "transform": {
     "name": "speaker-tag",
     "note": "each memory carries said_by: the speakers of the verbatim turns it was drawn from"

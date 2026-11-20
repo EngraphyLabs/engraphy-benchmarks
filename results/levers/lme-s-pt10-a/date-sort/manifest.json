@@ -6,7 +6,7 @@
   "harness_git_sha": "0631a58204af18410e9f90e32657458253d282cb",
   "git_tree_dirty": false,
   "arm": "llm_wide-conversational/search_only/always_distinct/k25/lever-date-sort",
-  "envelopes": "C:\\Users\\devon\\Desktop\\PROJECTS\\Agentic AI Root\\engraphy-bench-lme\\runs\\lme-s-pt10-a\\envelopes.jsonl",
+  "envelopes": "runs\\lme-s-pt10-a\\envelopes.jsonl",
   "transform": {
     "name": "date-sort",
     "note": "date-annotate, with the memories ordered oldest session first"

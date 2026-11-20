@@ -217,3 +217,39 @@ usage 0% to 3% for the five passes.
   overall −1.4 (17 up, 22 down, p = 0.52), and reader output is unchanged (161
   against 164 tokens a question).
 - **Engine PR? No.**
+
+## Update, 2026-11-20: retrieval at width 50 (queue stage b)
+
+Run 2026-11-20 09:40 to 10:07, harness `23aacd1` with the opt-in search width of draft
+pull request EngraphyLabs/engraphy#39, pre-registered in section 8 (`aae8562`).
+LongMemEval-S, 120 paired reads against B0. Small batches 18 of 18 parsed. Weekly
+usage went from 4% to 7%.
+
+| category | B0 | wide50 | rerank50 | time-expand50 |
+|---|---|---|---|---|
+| overall | 63.3 | −3.3 (3 / 7, p = 0.34) | 0.0 (5 / 5, p = 1.0) | +1.7 (7 / 5, p = 0.77) |
+| knowledge-update | 80.0 | −5.0 | +10.0 | +10.0 |
+| multi-session | 65.0 | −5.0 | −5.0 | −10.0 |
+| single-session-assistant | 15.0 | 0.0 | 0.0 | 0.0 |
+| single-session-preference | 35.0 | −5.0 | +5.0 | +15.0 |
+| single-session-user | 100.0 | 0.0 | −5.0 | 0.0 |
+| temporal-reasoning | 85.0 | −5.0 | −5.0 | −5.0 |
+| abstention (8) | 100.0 | 0.0 | −12.5 | 0.0 |
+
+No category delta is significant; the largest is 4 up, 1 down.
+
+- **Width alone** (`wide50`, the reader sees 48 to 50 memories) is level or worse,
+  with twice the context: 51.5 KB a question against 25.7 KB.
+- **Rerank over 50** (`rerank50`) keeps 5.3 of 49.6 memories on average and lands
+  exactly on the baseline: 5 up, 5 down.
+- **Time-aware query expansion** (`time-expand50`) finds a time range for only 23 of
+  the 120 questions. Where it finds one, about 27 of the 50 memories fall in range.
+  The arm stays inside noise.
+- **Verdict:** drop all three. Reranking and query expansion have now been measured
+  over both the engine's 25 and a true 50, and neither moves the figure.
+- **Engine PR?** Draft #39 is still needed for any retrieval experiment wider than 25.
+  None of these levers justifies taking it out of draft for its own sake.
+- **Path redaction.** The lever redaction now cuts every recorded path to start at the
+  harness's `runs` directory. Earlier local commits of `results/levers` (from
+  `329e6da` to `fedc091`, none pushed) recorded absolute paths that include the
+  operator's user folder; the current tree has none.

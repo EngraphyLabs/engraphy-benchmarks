@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -28,6 +29,22 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from benchkit import redact  # noqa: E402
 from redact_longmemeval import scrub  # noqa: E402
+
+
+# An absolute path on the operator's machine names its user folder. Every recorded
+# path is cut to start at the harness's `runs` directory.
+ABS_PATH = re.compile(r'[A-Za-z]:(?:\\\\|\\|/)[^"]*?(?=runs(?:\\\\|\\|/))')
+
+
+def relative_paths(dest: pathlib.Path) -> int:
+    total = 0
+    for f in sorted(p for p in dest.rglob("*") if p.is_file()):
+        text = f.read_text(encoding="utf-8")
+        new, n = ABS_PATH.subn("", text)
+        if n:
+            f.write_text(new, encoding="utf-8", newline="\n")
+            total += n
+    return total
 
 
 def main() -> int:
@@ -50,6 +67,7 @@ def main() -> int:
         for arm in sorted(p for p in levers.iterdir() if p.is_dir()):
             out = args.dest / dst / arm.name
             print(src, arm.name, "->", out, redact.redact_offline_pass(arm, out))
+    print(f"local paths made relative: {relative_paths(args.dest)}")
     print(f"operator identity occurrences replaced: {scrub(args.dest)}")
     hits = redact.check_clean(args.dest, questions)
     if hits:
