@@ -214,6 +214,6 @@ usage 0% to 3% for the five passes.
   restricted, for each question, to the memories the baseline store would give, plus
   only the assistant memories. That arm is not built.
 - **`b0-speaker`** (the directive on the shipped store) costs nothing measurable:
-  overall −1.4 (17 up, 22 down, p = 0.52). The reader adds about 1 output token a
-  question.
+  overall −1.4 (17 up, 22 down, p = 0.52), and reader output is unchanged (161
+  against 164 tokens a question).
 - **Engine PR? No.**
