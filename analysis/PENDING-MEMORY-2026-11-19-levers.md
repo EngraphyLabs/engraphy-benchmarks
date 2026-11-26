@@ -57,3 +57,14 @@ time-aware expansion +1.7, none significant. Multi-key indexing (Sonnet keys in
 extra_search on cloned stores, 99.8% keyed) scored −7.5 against B0 (p = 0.035; −5.0,
 p = 0.24, against the repeat read), with answer-session recall unchanged at 0.90.
 Report: engraphy-benchmarks analysis/2026-11-19-lever-ab-consolidated-report.md.
+
+## Engraphy: the assistant-turns temporal loss is not envelope size (2026-11-26)
+
+Scope proj-engraphy. The control arm b0-plus-asst (harness e7cb703: the shipped
+store's envelope plus only the assistant-turns store's wholly-assistant memories, cut
+to 25) has envelopes as large as asst-scoped but keeps temporal reasoning at 81.7
+against B0 85.0 and asst-scoped 68.3 (control against asst-scoped 11 up, 3 down,
+p = 0.057; p = 0.039 on the 344 questions the cut leaves exact). The temporal loss
+travels with the assistant-turns extractor's own rewrites of user memories. The
+assistant-only memories recover about half the category gain (+31.7 of +65.0). Next
+candidate: a dual-pass ingest, shipped extractor plus an assistant-only pass.
