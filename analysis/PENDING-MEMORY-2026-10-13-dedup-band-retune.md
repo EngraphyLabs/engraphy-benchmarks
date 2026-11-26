@@ -29,3 +29,17 @@ high-overlap pair moving. The code-default route was rejected for now:
 and the fp32 t_low window would shrink to 0.002. A 300-pair stratified judged sample
 (150 in [0.80, 0.86), 100 in [0.86, 0.89), 50 control in [0.89, 0.95)) is sized and
 not yet run; it gates any step to 0.88 or 0.89.
+
+## Node 2: t_low 0.86 for conversational onnx-fp32 spaces is validated and documented (2026-11-26)
+
+Scope proj-engraphy. Pre-registered (engraphy-benchmarks 29be17f) and met on every
+condition (results 67e8bc7, tool bench.dedup_replay on engraphy branch
+bench/dedup-replay 5007a1b): a paired replay of the three LoCoMo settle stores (6,612
+writes, stored embeddings, original order) reproduces the logged confirm-band counts
+within 0.4% at 0.80 and gives 23.9% to 33.1% at 0.86 (confirm round trips 4,747 to
+2,035). The bench adjudicator found 0 duplicates in 150 judged pairs in [0.80, 0.86),
+0 in 100 in [0.86, 0.89), and 3 of 50 in the [0.89, 0.95) control. Search results
+differ only in equal-score ties (15 of 5,944 questions; 8 against 9 correct).
+Shipped as operator docs in EngraphyLabs/engraphy PR #46 (per-space config, code
+default 0.80 unchanged). The [0.86, 0.89) result is evidence toward a later 0.88
+step, which needs its own replay.
