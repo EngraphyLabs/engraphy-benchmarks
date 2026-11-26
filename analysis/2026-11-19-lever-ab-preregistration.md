@@ -196,3 +196,11 @@ B0 and against `asst-scoped`.
 - Anything between is reported as inconclusive at this sample size.
 
 Multi-session is read the same way, as a secondary endpoint.
+
+**Correction to section 9, recorded before the result was read.** The cut to 25 binds:
+"the user memories are exactly the baseline's" holds for 345 of 360 paired questions.
+In the other 15, lower-scored baseline memories fall out of the control envelope: 9
+multi-session questions (36 memories), 4 temporal reasoning (15), 2 knowledge-update
+(7) and 1 preference (6), counted from the saved control envelopes. The control is
+therefore exact for the questions under the cap and approximate for these 15; the
+result is also reported with them excluded.
