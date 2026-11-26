@@ -1,0 +1,138 @@
+{
+  "a-r80": {
+    "source": "bench-locomo-settle-a-conversational",
+    "replay": "bench-locomo-settle-a-conversational-r80",
+    "t_low_config_row": 0.8,
+    "nodes_replayed": 2831,
+    "drafts_per_arm": {
+      "llm": 1090,
+      "llm_wide": 1741
+    },
+    "confirm_band_per_arm": {
+      "llm": 684,
+      "llm_wide": 1280
+    },
+    "confirm_band_rate_per_arm": {
+      "llm": 0.6275,
+      "llm_wide": 0.7352
+    },
+    "source_confirm_band_per_arm": {
+      "llm": 681,
+      "llm_wide": 1279
+    },
+    "write_errors": {
+      "ValidationError": 2
+    },
+    "attr_surface_mismatches": 2
+  },
+  "a-r86": {
+    "source": "bench-locomo-settle-a-conversational",
+    "replay": "bench-locomo-settle-a-conversational-r86",
+    "t_low_config_row": 0.86,
+    "nodes_replayed": 2831,
+    "drafts_per_arm": {
+      "llm": 1090,
+      "llm_wide": 1741
+    },
+    "confirm_band_per_arm": {
+      "llm": 260,
+      "llm_wide": 544
+    },
+    "confirm_band_rate_per_arm": {
+      "llm": 0.2385,
+      "llm_wide": 0.3125
+    },
+    "source_confirm_band_per_arm": {
+      "llm": 681,
+      "llm_wide": 1279
+    },
+    "write_errors": {
+      "ValidationError": 2
+    },
+    "attr_surface_mismatches": 2
+  },
+  "b-r80": {
+    "source": "bench-locomo-settle-b-conversational",
+    "replay": "bench-locomo-settle-b-conversational-r80",
+    "t_low_config_row": 0.8,
+    "nodes_replayed": 1778,
+    "drafts_per_arm": {
+      "llm_wide": 1778
+    },
+    "confirm_band_per_arm": {
+      "llm_wide": 1308
+    },
+    "confirm_band_rate_per_arm": {
+      "llm_wide": 0.7357
+    },
+    "source_confirm_band_per_arm": {
+      "llm_wide": 1307
+    },
+    "write_errors": {},
+    "attr_surface_mismatches": 0
+  },
+  "b-r86": {
+    "source": "bench-locomo-settle-b-conversational",
+    "replay": "bench-locomo-settle-b-conversational-r86",
+    "t_low_config_row": 0.86,
+    "nodes_replayed": 1778,
+    "drafts_per_arm": {
+      "llm_wide": 1778
+    },
+    "confirm_band_per_arm": {
+      "llm_wide": 569
+    },
+    "confirm_band_rate_per_arm": {
+      "llm_wide": 0.32
+    },
+    "source_confirm_band_per_arm": {
+      "llm_wide": 1307
+    },
+    "write_errors": {},
+    "attr_surface_mismatches": 0
+  },
+  "c-r80": {
+    "source": "bench-locomo-settle-c-conversational",
+    "replay": "bench-locomo-settle-c-conversational-r80",
+    "t_low_config_row": 0.8,
+    "nodes_replayed": 2003,
+    "drafts_per_arm": {
+      "llm_wide": 2003
+    },
+    "confirm_band_per_arm": {
+      "llm_wide": 1475
+    },
+    "confirm_band_rate_per_arm": {
+      "llm_wide": 0.7364
+    },
+    "source_confirm_band_per_arm": {
+      "llm_wide": 1480
+    },
+    "write_errors": {
+      "ValidationError": 1
+    },
+    "attr_surface_mismatches": 1
+  },
+  "c-r86": {
+    "source": "bench-locomo-settle-c-conversational",
+    "replay": "bench-locomo-settle-c-conversational-r86",
+    "t_low_config_row": 0.86,
+    "nodes_replayed": 2003,
+    "drafts_per_arm": {
+      "llm_wide": 2003
+    },
+    "confirm_band_per_arm": {
+      "llm_wide": 662
+    },
+    "confirm_band_rate_per_arm": {
+      "llm_wide": 0.3305
+    },
+    "source_confirm_band_per_arm": {
+      "llm_wide": 1480
+    },
+    "write_errors": {
+      "ValidationError": 1
+    },
+    "attr_surface_mismatches": 1
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "a-llm": {
+    "run": "locomo-settle-a",
+    "arm": "llm-conversational/search_only/always_distinct/k25",
+    "a": "bench-locomo-settle-a-conversational-r80",
+    "b": "bench-locomo-settle-a-conversational-r86",
+    "questions": 1486,
+    "questions_with_no_results": 0,
+    "mean_results": 25.0,
+    "questions_differing": 1,
+    "of_which_same_set_reordered": 0,
+    "differing_ids": [
+      "conv-50:q19"
+    ]
+  },
+  "a-llm_wide": {
+    "run": "locomo-settle-a",
+    "arm": "llm_wide-conversational/search_only/always_distinct/k25",
+    "a": "bench-locomo-settle-a-conversational-r80",
+    "b": "bench-locomo-settle-a-conversational-r86",
+    "questions": 1486,
+    "questions_with_no_results": 0,
+    "mean_results": 25.0,
+    "questions_differing": 5,
+    "of_which_same_set_reordered": 4,
+    "differing_ids": [
+      "conv-43:q61",
+      "conv-47:q2",
+      "conv-48:q54",
+      "conv-48:q55",
+      "conv-50:q19"
+    ]
+  },
+  "b": {
+    "run": "locomo-settle-b",
+    "arm": "llm_wide-conversational/search_only/always_distinct/k25",
+    "a": "bench-locomo-settle-b-conversational-r80",
+    "b": "bench-locomo-settle-b-conversational-r86",
+    "questions": 1486,
+    "questions_with_no_results": 0,
+    "mean_results": 25.0,
+    "questions_differing": 4,
+    "of_which_same_set_reordered": 3,
+    "differing_ids": [
+      "conv-42:q169",
+      "conv-42:q55",
+      "conv-47:q2",
+      "conv-50:q19"
+    ]
+  },
+  "c": {
+    "run": "locomo-settle-c",
+    "arm": "llm_wide-conversational/search_only/always_distinct/k25",
+    "a": "bench-locomo-settle-c-conversational-r80",
+    "b": "bench-locomo-settle-c-conversational-r86",
+    "questions": 1486,
+    "questions_with_no_results": 0,
+    "mean_results": 24.99,
+    "questions_differing": 4,
+    "of_which_same_set_reordered": 3,
+    "differing_ids": [
+      "conv-42:q170",
+      "conv-43:q30",
+      "conv-47:q2",
+      "conv-50:q19"
+    ]
+  }
+}

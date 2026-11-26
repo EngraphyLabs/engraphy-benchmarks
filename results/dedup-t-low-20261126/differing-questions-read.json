@@ -1,0 +1,138 @@
+{
+  "locomo-settle-a/replay/dedup-diff-llm-a": [
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    }
+  ],
+  "locomo-settle-a/replay/dedup-diff-llm-b": [
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    }
+  ],
+  "locomo-settle-a/replay/dedup-diff-llm_wide-a": [
+    {
+      "question_id": "conv-48:q54",
+      "correct": true
+    },
+    {
+      "question_id": "conv-43:q61",
+      "correct": false
+    },
+    {
+      "question_id": "conv-48:q55",
+      "correct": true
+    },
+    {
+      "question_id": "conv-47:q2",
+      "correct": true
+    },
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    }
+  ],
+  "locomo-settle-a/replay/dedup-diff-llm_wide-b": [
+    {
+      "question_id": "conv-48:q54",
+      "correct": true
+    },
+    {
+      "question_id": "conv-47:q2",
+      "correct": true
+    },
+    {
+      "question_id": "conv-48:q55",
+      "correct": true
+    },
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    },
+    {
+      "question_id": "conv-43:q61",
+      "correct": false
+    }
+  ],
+  "locomo-settle-b/replay/dedup-diff-a": [
+    {
+      "question_id": "conv-42:q169",
+      "correct": false
+    },
+    {
+      "question_id": "conv-42:q55",
+      "correct": false
+    },
+    {
+      "question_id": "conv-47:q2",
+      "correct": true
+    },
+    {
+      "question_id": "conv-48:q36",
+      "correct": false
+    },
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    }
+  ],
+  "locomo-settle-b/replay/dedup-diff-b": [
+    {
+      "question_id": "conv-42:q169",
+      "correct": false
+    },
+    {
+      "question_id": "conv-47:q2",
+      "correct": true
+    },
+    {
+      "question_id": "conv-42:q55",
+      "correct": false
+    },
+    {
+      "question_id": "conv-48:q36",
+      "correct": false
+    },
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    }
+  ],
+  "locomo-settle-c/replay/dedup-diff-a": [
+    {
+      "question_id": "conv-42:q170",
+      "correct": true
+    },
+    {
+      "question_id": "conv-47:q2",
+      "correct": false
+    },
+    {
+      "question_id": "conv-43:q30",
+      "correct": false
+    },
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    }
+  ],
+  "locomo-settle-c/replay/dedup-diff-b": [
+    {
+      "question_id": "conv-42:q170",
+      "correct": true
+    },
+    {
+      "question_id": "conv-47:q2",
+      "correct": true
+    },
+    {
+      "question_id": "conv-43:q30",
+      "correct": false
+    },
+    {
+      "question_id": "conv-50:q19",
+      "correct": false
+    }
+  ]
+}

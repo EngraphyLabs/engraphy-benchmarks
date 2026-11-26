@@ -1,0 +1,19 @@
+{
+  "pairs_available": 3202,
+  "seed": 20261126,
+  "fallbacks": 0,
+  "strata": {
+    "[0.80, 0.86)": {
+      "judged": 150,
+      "merge": 0
+    },
+    "[0.86, 0.89)": {
+      "judged": 100,
+      "merge": 0
+    },
+    "[0.89, 0.95)": {
+      "judged": 50,
+      "merge": 3
+    }
+  }
+}
