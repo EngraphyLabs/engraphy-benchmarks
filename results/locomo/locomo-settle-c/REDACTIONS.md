@@ -24,6 +24,7 @@ reported here in full, and the three-run mean appears only as a labelled supplem
 | `PROVENANCE.md` | rendered from the manifest |
 | `reference/results.jsonl`, `reference/manifest.json` | the matched-convention pass: 1,151 non-adversarial questions |
 | `reference/validity_controls.jsonl`, `reference/evidence_recall.jsonl`, `reference/validity_controls.py`, `reference/validity_controls.manifest.json` | the controls, as for runs A and B |
+| `reference-isolated/`, `strict-isolated/` | the matched-convention pass and the strict re-grade, graded again on 2026-11-27 with the judge given only its own prompt; `reference-isolated/` carries its own validity controls and a copy of `reference/evidence_recall.jsonl` |
 
 ## Withheld
 

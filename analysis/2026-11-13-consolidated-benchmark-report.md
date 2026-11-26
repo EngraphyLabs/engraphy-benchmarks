@@ -47,6 +47,31 @@ Flips are symmetric and at the size of judge noise: like-for-like 6 up and 7 dow
 down (p = 0.48). The launch figures are not soft. Results:
 `results/locomo/locomo-settle-{a,b}/reference-isolated` and `strict-isolated`.
 
+#### Run C, re-graded the same way (2026-11-27)
+
+Run C, the third run that finished after the window closed, was re-graded the same
+way: matched-convention pass, strict re-grade and both validity controls, with the
+judge isolated (`cli_settings_isolated: true` in both manifests). It remains a
+supplement to the two-run headline.
+
+| figure | quoted | isolated re-grade | flips |
+|---|---|---|---|
+| like-for-like, raw | 91.9% (1,058/1,151) | 92.1% (1,060/1,151) | 14 up, 12 down, p = 0.85 |
+| defensible | 91.1% | 91.0% | |
+| floor | 82.9% | 82.1% | |
+| strict convention | 75.6% (870/1,151) | 76.5% (881/1,151) | 13 up, 2 down, p = 0.007 |
+
+- Control B: of 60 deliberately mismatched answers, the reference judge accepts 4
+  and the strict judge accepts 4.
+- On the strict re-grade the isolated judge accepts more, not fewer, answers. The
+  quoted 75.6% is the lower of the two figures and stands.
+- Three runs under isolation, supplement only: 91.6% raw, 90.4% defensible, 81.9%
+  floor, 75.9% strict (2,621/3,453).
+
+Results: `results/locomo/locomo-settle-c/reference-isolated` and `strict-isolated`.
+Recompute with `python scripts/consolidate.py --reference-name=reference-isolated
+results/locomo/locomo-settle-c`.
+
 ### LongMemEval oracle (runs `lme-oracle-n30-a`, `-b`, 360 questions)
 
 | convention | quoted | isolated re-grade | flips |

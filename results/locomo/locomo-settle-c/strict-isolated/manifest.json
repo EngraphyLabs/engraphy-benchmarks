@@ -1,0 +1,143 @@
+{
+  "instrument": "bench.strict_regrade",
+  "source_run": "locomo-settle-c",
+  "source_engine_git_sha": "a1b7e736b20da3e1e60739064f4903226f04a5b0",
+  "engine_git_sha": "f56c7c296f15e0f3339f5b238bbc151f61b4ebbe",
+  "arm": "llm_wide-conversational/search_only/always_distinct/k25",
+  "dataset": {
+    "path": "locomo10.json",
+    "digest": "sha256:79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "questions_in_file": 1986
+  },
+  "questions": 1151,
+  "judge": {
+    "convention": "strict",
+    "model": "claude-sonnet-5",
+    "passes": "best-of-3, as the run graded"
+  },
+  "cli_settings_isolated": true,
+  "answers": "the run's own reader answers, unchanged; no reader is called",
+  "aggregate": {
+    "llm_wide-conversational/search_only/always_distinct/k25": {
+      "overall": {
+        "n": 1151,
+        "correct": 881,
+        "accuracy": 0.7654,
+        "wilson_95": [
+          0.7401,
+          0.789
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 20192,
+        "payload_bytes_p95": 22661,
+        "payload_bytes_mean": 20274,
+        "accuracy_per_1k_bytes": 0.0378,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 13.936
+      },
+      "overall_excl_adversarial": {
+        "n": 1151,
+        "correct": 881,
+        "accuracy": 0.7654,
+        "wilson_95": [
+          0.7401,
+          0.789
+        ],
+        "abstained": 0,
+        "reader_errors": 0,
+        "judge_errors": 0,
+        "payload_bytes_p50": 20192,
+        "payload_bytes_p95": 22661,
+        "payload_bytes_mean": 20274,
+        "accuracy_per_1k_bytes": 0.0378,
+        "e2e_seconds_p50": 0.0,
+        "e2e_seconds_p95": 0.0,
+        "judge_seconds_p50": 13.936
+      },
+      "categories": {
+        "multi-hop": {
+          "n": 202,
+          "correct": 117,
+          "accuracy": 0.5792,
+          "wilson_95": [
+            0.5103,
+            0.6452
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 19970,
+          "payload_bytes_p95": 22470,
+          "payload_bytes_mean": 20052,
+          "accuracy_per_1k_bytes": 0.0289,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 15.0
+        },
+        "open-domain-knowledge": {
+          "n": 70,
+          "correct": 38,
+          "accuracy": 0.5429,
+          "wilson_95": [
+            0.427,
+            0.6543
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 19545,
+          "payload_bytes_p95": 22272,
+          "payload_bytes_mean": 19679,
+          "accuracy_per_1k_bytes": 0.0276,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 14.289
+        },
+        "single-hop": {
+          "n": 654,
+          "correct": 546,
+          "accuracy": 0.8349,
+          "wilson_95": [
+            0.8045,
+            0.8613
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 20346,
+          "payload_bytes_p95": 22739,
+          "payload_bytes_mean": 20375,
+          "accuracy_per_1k_bytes": 0.041,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 13.669
+        },
+        "temporal-reasoning": {
+          "n": 225,
+          "correct": 180,
+          "accuracy": 0.8,
+          "wilson_95": [
+            0.7429,
+            0.847
+          ],
+          "abstained": 0,
+          "reader_errors": 0,
+          "judge_errors": 0,
+          "payload_bytes_p50": 20214,
+          "payload_bytes_p95": 22661,
+          "payload_bytes_mean": 20365,
+          "accuracy_per_1k_bytes": 0.0393,
+          "e2e_seconds_p50": 0.0,
+          "e2e_seconds_p95": 0.0,
+          "judge_seconds_p50": 13.943
+        }
+      }
+    }
+  },
+  "quota_stop": false,
+  "rows_answered_but_ungraded": 0,
+  "finished_at": "2026-11-26T17:39:54.972579+00:00"
+}
