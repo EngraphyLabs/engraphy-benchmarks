@@ -204,3 +204,7 @@ multi-session questions (36 memories), 4 temporal reasoning (15), 2 knowledge-up
 (7) and 1 preference (6), counted from the saved control envelopes. The control is
 therefore exact for the questions under the cap and approximate for these 15; the
 result is also reported with them excluded.
+
+**Correction to the note above.** The count is 16 questions, not 15: 8 in each run
+(9 multi-session, 4 temporal reasoning, 2 knowledge-update, 1 preference), so the
+control is exact for 344 of 360 paired questions. The memory counts stand.

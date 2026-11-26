@@ -1,0 +1,44 @@
+{
+  "base_run": "lme-oracle-n30-a",
+  "asst_run": "lme-oracle-fix-asst-a",
+  "questions": 180,
+  "per_type_median": {
+    "knowledge-update": {
+      "base": 13.0,
+      "asst_scoped": 21.5,
+      "control": 20.5,
+      "added": 5.0
+    },
+    "multi-session": {
+      "base": 16.0,
+      "asst_scoped": 21.5,
+      "control": 21.5,
+      "added": 6.0
+    },
+    "single-session-assistant": {
+      "base": 1.0,
+      "asst_scoped": 4.0,
+      "control": 2.0,
+      "added": 0.0
+    },
+    "single-session-preference": {
+      "base": 4.5,
+      "asst_scoped": 9.0,
+      "control": 8.0,
+      "added": 3.0
+    },
+    "single-session-user": {
+      "base": 8.0,
+      "asst_scoped": 10.0,
+      "control": 11.0,
+      "added": 2.5
+    },
+    "temporal-reasoning": {
+      "base": 12.5,
+      "asst_scoped": 18.5,
+      "control": 18.0,
+      "added": 5.0
+    }
+  },
+  "added_total": 704
+}

@@ -300,3 +300,50 @@ All three post-reset stages ran to completion under the 60% weekly ceiling, endi
 rule on our fixed-judge evaluation, and none is recommended as an engine pull request.
 The next arm worth building is the envelope-size control for the assistant-turns
 extractor, described under stage (a).
+
+## Update, 2026-11-26: the envelope-size control for the assistant-turns extractor
+
+Run 2026-11-26 21:43 to 22:03, harness `e7cb703` (`bench.control_envelopes`),
+pre-registered in section 9 (`8a06f1b`, corrections `84e9789` and the note after it).
+Oracle runs A and B, 360 paired reads. Weekly usage went from 17% to 19%.
+
+Arm `b0-plus-asst`: each question's B0 envelope plus only the assistant-turns store's
+memories drawn wholly from assistant turns, ordered by score and cut to 25. Its
+envelopes are as large as `asst-scoped`'s for temporal reasoning and multi-session
+(medians 16.5 to 22 memories against 12 to 16 for B0); the user memories are the
+baseline's own.
+
+| category | B0 | asst-scoped | b0-plus-asst | control against B0 | control against asst-scoped |
+|---|---|---|---|---|---|
+| overall | 68.3 | 73.1 | 70.8 | 37 / 28, p = 0.32 | 34 / 42, p = 0.42 |
+| temporal-reasoning | 85.0 | 68.3 | 81.7 | 1 / 3, p = 0.63 | 11 / 3, p = 0.057 |
+| multi-session | 81.7 | 73.3 | 78.3 | 6 / 8, p = 0.79 | 8 / 5, p = 0.58 |
+| single-session-assistant | 23.3 | 88.3 | 55.0 | 19 / 0, p < 0.001 | 0 / 20, p < 0.001 |
+| knowledge-update | 96.7 | 91.7 | 93.3 | 1 / 3 | 3 / 2 |
+| single-session-preference | 31.7 | 26.7 | 21.7 | 6 / 12, p = 0.24 | 7 / 10 |
+| single-session-user | 91.7 | 90.0 | 95.0 | 4 / 2 | 5 / 2 |
+| abstention (20) | 95.0 | 80.0 | 85.0 | 0 / 2 | 1 / 0 |
+
+On the 344 questions where the cut to 25 displaced no baseline memory, temporal
+reasoning is 85.7 (B0), 69.6 (`asst-scoped`) and 83.9 (control): the control is 1 up,
+2 down against B0 and 10 up, 2 down against `asst-scoped` (p = 0.039).
+
+- **Reading, against the rule fixed in section 9.** Size alone does not explain the
+  loss: with an envelope as large as the assistant-turns arm's, temporal reasoning
+  stays within noise of B0 (−3.3 on all questions, −1.8 on the exact subset). The
+  "not the cause" condition holds on the exact subset (p = 0.039) and falls just short
+  on all 360 (p = 0.057), so by the letter of the rule the full-sample result is
+  inconclusive. Both point the same way: the temporal loss comes with the assistant-
+  turns extractor's own versions of the user memories, not with the added assistant
+  statements.
+- **The category gain is split.** The added assistant-only memories recover about half
+  of the assistant-turns gain (+31.7 against +65.0). The rest comes from memories the
+  wider extractor draws from both speakers' turns.
+- **What follows.** The fix to test is at the extractor, not the reader or the
+  envelope: keep the shipped extractor's user memories and add the assistant
+  statements beside them, as this control does at read time. The control itself is
+  that design measured offline: +2.5 overall (p = 0.32), assistant +31.7
+  (p < 0.001), and abstention 2 lost, exactly at the bar. It does not clear the keep
+  rule's overall significance test.
+- **Engine PR? No.** A dual-pass ingest (shipped extractor plus an assistant-only
+  pass) is the candidate to build and measure next.
