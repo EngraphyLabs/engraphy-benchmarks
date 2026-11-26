@@ -169,3 +169,30 @@ the store, 29 of lever 5's 36 lost questions had every active memory of their sc
 the envelope (section 7 gave 27, from the 25-result cap). That the reader treats
 assistant statements as user facts is the hypothesis this arm tests, not a measured
 finding.
+
+## 9. Addendum, 2026-11-26: the envelope-size control for the assistant-turns extractor
+
+Written before any call of this arm. A diagnostic, not a lever: it decides why the
+assistant-turns arm loses temporal reasoning, and nothing ships from it.
+
+**Arm `b0-plus-asst`.** Harness `e7cb703`, `bench.control_envelopes`. For each oracle
+question, the B0 envelope plus only those memories of the `asst-scoped` envelope whose
+verbatim source is wholly assistant turns, ordered by search score and cut to 25. The
+user memories are exactly the baseline's; only assistant statements are added. Built
+from saved envelopes, with no store or model call. Median envelope sizes for temporal
+reasoning are 12.5 (B0), 18.5 (`asst-scoped`) and 18.0 (control) on run A, and 12.0,
+19.0 and 16.5 on run B; multi-session is 16.0, 21.5 and 21.5 on A and 15.5, 22.5 and
+22.0 on B. Read by the shipped reader, oracle runs A and B, 360 paired reads, against
+B0 and against `asst-scoped`.
+
+**Reading the result, fixed now:**
+
+- **Size alone explains the loss** if the control's temporal reasoning is below B0 with
+  p < 0.05 and within 5 points of `asst-scoped`.
+- **The extra memories are not the cause** if the control's temporal reasoning is
+  within the B0 against B0' noise of B0 (5 points) and above `asst-scoped` with
+  p < 0.05. The loss would then lie in how the assistant-turns extractor rewrites the
+  user memories themselves.
+- Anything between is reported as inconclusive at this sample size.
+
+Multi-session is read the same way, as a secondary endpoint.
